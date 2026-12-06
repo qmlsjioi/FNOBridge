@@ -1,0 +1,109 @@
+{
+  "shape": [
+    4,
+    32,
+    94,
+    94
+  ],
+  "policy": "sep_both",
+  "ledger": [
+    {
+      "stage": "width R2C",
+      "read_bytes": 4524032,
+      "write_bytes": 4620288
+    },
+    {
+      "stage": "gather retained columns",
+      "read_bytes": 1155072,
+      "write_bytes": 1155072
+    },
+    {
+      "stage": "height forward C2C on retained columns",
+      "read_bytes": 1155072,
+      "write_bytes": 1155072
+    },
+    {
+      "stage": "gather two retained height bands",
+      "read_bytes": 294912,
+      "write_bytes": 294912
+    },
+    {
+      "stage": "complex batched GEMM",
+      "read_bytes": 2654208,
+      "write_bytes": 294912
+    },
+    {
+      "stage": "spatial 1x1 projection",
+      "read_bytes": 4528128,
+      "write_bytes": 4524032
+    },
+    {
+      "stage": "zero height-transform workspace",
+      "read_bytes": 0,
+      "write_bytes": 1155072
+    },
+    {
+      "stage": "scatter height bands",
+      "read_bytes": 294912,
+      "write_bytes": 294912
+    },
+    {
+      "stage": "height inverse C2C on retained columns",
+      "read_bytes": 1155072,
+      "write_bytes": 1155072
+    },
+    {
+      "stage": "zero width-transform workspace",
+      "read_bytes": 0,
+      "write_bytes": 4620288
+    },
+    {
+      "stage": "scatter retained columns",
+      "read_bytes": 1155072,
+      "write_bytes": 1155072
+    },
+    {
+      "stage": "width C2R",
+      "read_bytes": 4620288,
+      "write_bytes": 4524032
+    },
+    {
+      "stage": "normalize and add skip and bias",
+      "read_bytes": 9048192,
+      "write_bytes": 4524032
+    },
+    {
+      "stage": "save transposed skip weights for backward",
+      "read_bytes": 4096,
+      "write_bytes": 4096
+    },
+    {
+      "stage": "save channels-last input for backward",
+      "read_bytes": 4524032,
+      "write_bytes": 4524032
+    },
+    {
+      "stage": "exact GELU",
+      "read_bytes": 4524032,
+      "write_bytes": 4524032
+    }
+  ],
+  "logical_traffic_bytes": 78162048,
+  "estimated_flops_by_operation": {
+    "forward_fft_estimate": 23265119.853698675,
+    "inverse_fft_estimate": 23265119.853698675,
+    "spectral_product": 9437184,
+    "pointwise_projection": 72384512,
+    "scale_skip_bias": 3393024
+  },
+  "flops_per_byte": 1.6855361787270127,
+  "ridge_flops_per_byte": 12.540192926045016,
+  "bandwidth_peak_GB_s": 1555.0,
+  "fp32_peak_TFLOP_s": 19.5,
+  "modeled_transfer_us": 50.26498263665595,
+  "modeled_compute_us": 6.7561517798665305,
+  "measured_us": 133.82400274276736,
+  "effective_logical_GB_s": 584.0659851599331,
+  "fraction_of_modeled_roof": 0.37560513515108235,
+  "scope": "Logical traffic at kernel/library interfaces. Each distinct tensor region touched is counted once per read or write per operator. Includes explicit zeroing, rearrangement and saved training state. Cache reuse, library-internal passes and workspaces are unmeasured. FFT FLOPs are estimates; GELU transcendental operations are excluded."
+}

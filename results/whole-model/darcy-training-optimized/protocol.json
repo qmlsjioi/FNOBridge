@@ -1,0 +1,142 @@
+{
+  "config": {
+    "app": "darcy_flow",
+    "result_level": "real Darcy samples; deterministic training initialization",
+    "external_h": 85,
+    "external_w": 85,
+    "padding": 9,
+    "input_features": 1,
+    "output_features": 1,
+    "channels": 32,
+    "modes1": 12,
+    "modes2": 12,
+    "layers": 4,
+    "lifting_channels": null,
+    "projection_channels": 128
+  },
+  "batch": 4,
+  "internal_hw": [
+    94,
+    94
+  ],
+  "state_seed": 20261207,
+  "parameter_initialization": "Independent, identical fixed random canonical state; no optimizer step.",
+  "state_sha256": {
+    "fc0.weight": "148311dd04b15df587b0426bd227ecc6245da2101fe1ef8aee8b9539d683cbdd",
+    "fc0.bias": "cb159b79bc63d6adb1d901bb658e821e4f44cfdc27690788f5cfd87a12db2a8f",
+    "blocks.0.weights1": "bebce1194f0ce5346599444b329c85f708d63f1dd45d2c29c9ebf94afdb9bc5b",
+    "blocks.0.weights2": "7890e51c4f8c72e51fe19ffb07814f971fed5db5f6f3ded70db09d552819af49",
+    "blocks.0.skip.weight": "a52408f9bfb1d0781060b32eed178459a0535961f9da0d65dd289493dbcdcdd4",
+    "blocks.0.skip.bias": "81393c0e0d4f239ab84092cb615e5f37d1b31b64e661a355c2cccab6277983e9",
+    "blocks.1.weights1": "bedf3d92cf933ecd8a3b34c8fe1d14cbb2e318f137b532b9a45055eea2a0650a",
+    "blocks.1.weights2": "3b1d50149329666fe7fec1c0717f09e767cf3592af812d9d706e727490e1de0a",
+    "blocks.1.skip.weight": "577aa537cc9716ed3d30b702cc39d4632c2f8d33449624a78945b00542c77d18",
+    "blocks.1.skip.bias": "1f0d499bba9eecdc6ce3ad56e9dfd56e1bd7f6ab08920485e88545e7630b5595",
+    "blocks.2.weights1": "36a60c35cf8996402581a566ec1341c151b61deb294f8715c32eee3244d19207",
+    "blocks.2.weights2": "34419f188974bfcda2c776262580ee2be03db16e9987245b62679ecfea33ebd2",
+    "blocks.2.skip.weight": "e58b764223e3c370dd7927db207cbf334eb2cffd5c0cbfd3203211d4a89ce83a",
+    "blocks.2.skip.bias": "b2927f4c88c13e08cbec6438a2798a962135c131efc4b3f22433b581cba528b5",
+    "blocks.3.weights1": "d35ca59300684fa9089393695d091c8e4804db672249691c4fc9abf46a11c39f",
+    "blocks.3.weights2": "b1959a5c328a4309d4bb2b13676e3c20ba689da80444b09c60b9cd74a08c7a22",
+    "blocks.3.skip.weight": "4eee726bad7b1f24f40d34e6886aace00750dc35de6a592141daf63ab5ffbd2c",
+    "blocks.3.skip.bias": "ec8e0fec42c965ecd447d1a4644fa3f717d6d4ee5fc4d3ae2f586a8d7c26d8f2",
+    "fc1.weight": "54d46400dc67bef589a0acf2d632c5fd746b709af8e6705b2420712ae753dbac",
+    "fc1.bias": "bc7d07e592964431875df402d576919f50c6025d3b1bcea6c22a02bf6d069c68",
+    "fc2.weight": "cffdc3989547c5b3e6ee76d17deac28d8380ca887d43aaa58a0a37c58cc0d7cd",
+    "fc2.bias": "f12c51d2490081016a6bb072066c498e9c188bfc69bdd7cff8be1b74b3ac63d9"
+  },
+  "data": {
+    "source": "official Darcy coefficient/solution samples",
+    "path": "darcy_test20_normalized.npz",
+    "sha256": "a09fbad6fb56237f7fabd2b4ec956dc72c241bc3be8e51e62951b8cfed8bdac0",
+    "sample_count": 4,
+    "provenance": {
+      "source_mat_sha256": "c6522cf6cb3a8c4818268b2b07464a85e55ecd7206a23b4b1ac435bfae2e3eb5",
+      "checkpoint_sha256": "d0782e58ad05a692799f5b5b3f90b2497e92d838f563a47dd370e18c1f0e332e",
+      "normalization": "checkpoint x_normalizer and y_normalizer"
+    }
+  },
+  "sample_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "x_sha256": "9d8ffc26f0b1b294bfc2b724c055ca7c9348b2eb6ddc378e50e969c32fbc9272",
+  "dy_seed": 20261208,
+  "dy_sha256": "01faa7f8a51f99d09350adedbd32071543660df3cb214d8211ebc0c7e0165dfb",
+  "upstream": "Fixed Gaussian output cotangent divided by sqrt(numel), shared by all arms; equivalent to loss dot(out,dy).",
+  "graph_scope": "Training forward of complete four-block model: concatenate coordinates, lifting, padding, spectral+projection blocks, crop, projection head. Backward is direct autograd.grad(output,(input,*parameters),dy) on that forward. Includes all input and parameter gradient production. No loss evaluation, .grad accumulation, optimizer, H2D or setup.",
+  "timing": "Forward and its own backward captured as two CUDA graphs. Events split individual replays. Median of per-sample means across the recorded balanced backend orders.",
+  "batches_of_samples": 11,
+  "pairs_per_sample": 10,
+  "warmup_pairs": 16,
+  "trials": 6,
+  "backend_orders": [
+    [
+      "cuda_libraries_training",
+      "fnobridge_training",
+      "sep_both"
+    ],
+    [
+      "cuda_libraries_training",
+      "sep_both",
+      "fnobridge_training"
+    ],
+    [
+      "fnobridge_training",
+      "cuda_libraries_training",
+      "sep_both"
+    ],
+    [
+      "fnobridge_training",
+      "sep_both",
+      "cuda_libraries_training"
+    ],
+    [
+      "sep_both",
+      "cuda_libraries_training",
+      "fnobridge_training"
+    ],
+    [
+      "sep_both",
+      "fnobridge_training",
+      "cuda_libraries_training"
+    ]
+  ],
+  "phase": "confirmation",
+  "original_backend_policy": "cublas_skip_separable_fft",
+  "candidate_policies": [
+    "sep_both"
+  ],
+  "oracle_selection": false,
+  "threshold": 0.0001,
+  "reference": "Separate canonical PyTorch eager FP32 model, same state and upstream; errors computed in FP64/complex128 for output, input grad, all 22 logical parameter grads.",
+  "sources_sha256": {
+    "benchmark.py": "add4302e49fa9b6bd72c10ad6b7910d574656b4896c98fb84582735bf2a4dc5a",
+    "candidate.py": "d4880abfca7a92b2efdc1091f1fbc8d453970aeb4f71c28597f28523c7d59ce2",
+    "benchmark_fnobridge_whole_model_training.py": "eba0914c14d90d4d8bfa8f97cc80b38e36f3bf134e5e6c817befd83eb4c009fd",
+    "fnobridge_backward_reference.py": "444cbcf65693a03e842d3ccdf86d64e423f5e3e7f3af14192d14c282f7a50396",
+    "fnobridge_backward_native.py": "7da6e3cab99cf9c9969ec6aaa4e66690b57fd79ed0925f4af7552e229c48181a",
+    "native_spectral_lowmode.cpp": "20bc9d2c5f2457703824fd7d1f6ec9bc3a9b3f1809f2d30053bc1cf0722bcb8c",
+    "native_spectral_lowmode_kernel.cu": "bf140fafd063647f54df360032c90d63d51f79fa22aaa77f41f9ef29186a1874",
+    "fnobridge_backward.cpp": "3980283bf51cabb290b6250234aa5aab086b1ba0a8350a44e644ce0afad2eb2f",
+    "fnobridge_backward_kernel.cu": "38c3057374ac8692dc9a9801a2cbea93cf2bbf061050c096c1fa1ffb2c2ae756",
+    "native_spectral.py": "64b1a7e1b42e1c5d1e833a2ee1ca1932453cc70f4c09a919c86cff564a07256c"
+  },
+  "torch": "2.12.1+cu130",
+  "driver_version": "595.71.05",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "device": "NVIDIA A100-PCIE-40GB",
+  "tf32": false,
+  "cudnn_deterministic": true,
+  "cuda_graph": true,
+  "audit_period_seconds": 1,
+  "audit": {
+    "checks": 46,
+    "background_checks": 8,
+    "checks_with_foreign_processes": 0
+  },
+  "selection": "Four development policies varied the forward and inverse height transforms. The fixed policy sep_both used only retained width modes in both height transforms and was frozen before a new, independent three-backend confirmation run."
+}
