@@ -1,0 +1,108 @@
+{
+  "batch": 4,
+  "hardware": "NVIDIA A100-PCIE-40GB",
+  "driver": "595.71.05",
+  "power_limit_w": 250.0,
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "tf32": false,
+  "orders": [
+    [
+      "cuda_libs",
+      "previous",
+      "sep_both"
+    ],
+    [
+      "previous",
+      "sep_both",
+      "cuda_libs"
+    ],
+    [
+      "sep_both",
+      "cuda_libs",
+      "previous"
+    ],
+    [
+      "sep_both",
+      "previous",
+      "cuda_libs"
+    ],
+    [
+      "previous",
+      "cuda_libs",
+      "sep_both"
+    ],
+    [
+      "cuda_libs",
+      "sep_both",
+      "previous"
+    ]
+  ],
+  "interval": "Six paired window minimum and maximum, not statistical confidence intervals.",
+  "boundaries": {
+    "checkpoint_inference": "Whole checkpoint model in no_grad without CUDA graphs. All arms call the same dynamic grid/lifting/crop/head. Third arm is the training-compatible sep_both block retaining extra saved state.",
+    "training_forward": "Only training forward graph. Both saved activations and training-specific weight/layout handling included."
+  },
+  "source_hashes": {
+    "measurement_entry": "8abff4c00830c68f893c2b3530606f341ec807bb42234226131ef983a064cd8e",
+    "candidate": "d4880abfca7a92b2efdc1091f1fbc8d453970aeb4f71c28597f28523c7d59ce2",
+    "split_helper": "448b2a2b9d8ec27a4c67e19f33e1c03eb082c5eedb0ac3f13692685692c7f1b9",
+    "energy_driver": "53e7f6ad079f4a115ae4345edc6e94630c5d7b2e2a65da18331d2eb9849b5e44",
+    "inference_driver": "1e4c0c8b01cd21833de0dae0dc7965734baf0dfbe68026e65103f6f9cd7f12b6",
+    "training_driver": "eba0914c14d90d4d8bfa8f97cc80b38e36f3bf134e5e6c817befd83eb4c009fd"
+  },
+  "input_sha256": "9d8ffc26f0b1b294bfc2b724c055ca7c9348b2eb6ddc378e50e969c32fbc9272",
+  "input_archive_sha256": "a09fbad6fb56237f7fabd2b4ec956dc72c241bc3be8e51e62951b8cfed8bdac0",
+  "sample_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "data": {
+    "source_mat_sha256": "c6522cf6cb3a8c4818268b2b07464a85e55ecd7206a23b4b1ac435bfae2e3eb5",
+    "checkpoint_sha256": "d0782e58ad05a692799f5b5b3f90b2497e92d838f563a47dd370e18c1f0e332e",
+    "normalization": "checkpoint x_normalizer and y_normalizer"
+  },
+  "phase_calibration": {
+    "checkpoint_inference": {
+      "calibration": {
+        "calibration_seconds_per_batch": {
+          "cuda_libs": 0.00246149620700938,
+          "previous": 0.0015028861016617157,
+          "sep_both": 0.002170859011433398
+        },
+        "iterations": 3494,
+        "warmup_iterations": 666
+      },
+      "measurement_entry_sha256": "b6f0caeb2d7e5c0e62f14bb671854934b08e91d9d3a958d6f50ef17a2c4a7491",
+      "seconds_per_window_target": 5.0,
+      "seed": 20261207,
+      "input_sha256": "9d8ffc26f0b1b294bfc2b724c055ca7c9348b2eb6ddc378e50e969c32fbc9272"
+    },
+    "training_forward": {
+      "calibration": {
+        "calibration_seconds_per_batch": {
+          "cuda_libs": 0.0008522633033862803,
+          "previous": 0.0008306129727446075,
+          "sep_both": 0.0006845318312116433
+        },
+        "iterations": 7670,
+        "warmup_iterations": 1461
+      },
+      "measurement_entry_sha256": "8abff4c00830c68f893c2b3530606f341ec807bb42234226131ef983a064cd8e",
+      "seconds_per_window_target": 5.0,
+      "seed": 20261207,
+      "input_sha256": "9d8ffc26f0b1b294bfc2b724c055ca7c9348b2eb6ddc378e50e969c32fbc9272"
+    }
+  },
+  "telemetry_period_s": 0.5,
+  "energy_source": "NVML total board energy difference, mJ. No idle subtraction.",
+  "checks": {
+    "windows": 36,
+    "recorded_power_samples": 537,
+    "samples_with_foreign_pids": 0,
+    "numerical_tensors": 150
+  }
+}
