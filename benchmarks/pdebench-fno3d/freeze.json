@@ -1,0 +1,45 @@
+{
+  "upstream": "4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+  "task": "PDEBench FNO3d, 3D compressible Navier-Stokes random initial condition",
+  "primary": {
+    "batch": 5,
+    "grid": [
+      64,
+      64,
+      64
+    ],
+    "modes": [
+      12,
+      12,
+      12
+    ],
+    "width": 20,
+    "fields": 5,
+    "history": 10,
+    "target_steps": 1,
+    "repeats": 12,
+    "inner": 4,
+    "warmup_sweeps": 3
+  },
+  "batch_one_also_reported": true,
+  "autoregressive_check": {
+    "batch": 5,
+    "history": 10,
+    "target_steps": 11,
+    "repeats": 5,
+    "inner": 1,
+    "warmup_sweeps": 2
+  },
+  "roles": [
+    "exact public upstream",
+    "packed weights with rank-3 FFT and vendor batched GEMM",
+    "selected-width separable FFT, packed vendor batched GEMM; batch one uses frozen single GEMM pointwise rule"
+  ],
+  "files": {
+    "benchmark.py": "6321733fece8657bf8e13bdbc59d14830e37da4f76ffc07e2101467c2dc5b27c",
+    "fetch_cfd.py": "cfca2029c941c3b43d1b0e05c7da63d83038334dc8c6db007fa6952a36a57e9a",
+    "ops.py": "3dbfee292d28f4aaf166cd4f393aecf71cfcf5df181a9635c3435cdded8b7b54",
+    "fetch_upstream.py": "4b1dfb9445dbbe68a92a3abde628f7b056f230e77e6cfe895ec4cfb2cdacfc8b",
+    "model.py": "e7798656ef9bf71c3d74c6857db4ffce212ec895e78d125ea3381eb7c2dc8796"
+  }
+}

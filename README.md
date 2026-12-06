@@ -60,7 +60,9 @@ The 3D benchmark accepts the GPU UUID in `CUDA_VISIBLE_DEVICES` for process audi
 | TurboFNO C2C spectral path, 120 configurations | [Per-configuration latencies and validation](results/turbofno-spectral/per_configuration.csv) |
 | TurboFNO complete layer, 120 configurations | [Per-configuration latencies](results/turbofno-full-layer/per_configuration.csv) · [Raw samples](results/turbofno-full-layer/raw_samples.csv) |
 | 3D forward, 32 sweep configurations and one PDEBench shape | [Library-based schedule](results/3d-v2/library_preserving.csv) · [Optional custom spectral product](results/3d-v2/optional_custom_contraction.csv) |
+| PDEBench 3D compressible-flow FNO, full inference and training | [One-step and 11-step timings, gradients and optimizer checks](results/pdebench-fno3d/README.md) |
 | Four-layer Darcy model, separately timed forward and backward on A100 | [Median latencies](results/whole-model/darcy-split-pass/summary.csv) |
+| Four-layer Darcy model with pruned forward transforms on A100 | [Three-way timing comparison and single-layer analytical roofline](benchmarks/darcy-training-optimized/README.md) |
 | Backward, four-layer models, ablations, cross-GPU and board energy | [Measurement index](results/README.md) |
 
 In the complete-layer comparison, both implementations pass FP64 validation for 80 configurations. FNOBridge is faster on all 80, with a geometric-mean speedup of 1.29×. The full 120-configuration runtime ratio is 1.36×. The remaining 40 configurations use the 512-point TurboFNO kernel and are separately labeled in the data.

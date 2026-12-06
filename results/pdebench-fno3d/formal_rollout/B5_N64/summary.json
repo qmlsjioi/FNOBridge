@@ -1,0 +1,51 @@
+{
+  "batch": 5,
+  "spatial": [
+    64,
+    64,
+    64
+  ],
+  "padded_spatial": [
+    64,
+    64,
+    70
+  ],
+  "width": 20,
+  "modes": [
+    12,
+    12,
+    12
+  ],
+  "gpu": {
+    "gpu_name_driver_free_util_limit": "NVIDIA A100-PCIE-40GB, 595.71.05, 8267 MiB, 82 %, 250.00 W",
+    "foreign_gpu_processes": 0
+  },
+  "peak_allocated_mib": 30501.9521484375,
+  "median_ms": {
+    "forward": {
+      "upstream": 211.51846313476562,
+      "packed_cuda": 208.2222137451172,
+      "bridge": 172.1405487060547
+    },
+    "backward": {
+      "upstream": 492.2429504394531,
+      "packed_cuda": 398.6606140136719,
+      "bridge": 322.91839599609375
+    },
+    "training": {
+      "upstream": 705.5083618164062,
+      "packed_cuda": 609.0127563476562,
+      "bridge": 496.395263671875
+    }
+  },
+  "speedup_upstream_over_bridge": {
+    "forward": 1.2287544377237476,
+    "backward": 1.5243571024222715,
+    "training": 1.421263282404641
+  },
+  "speedup_packed_cuda_over_bridge": {
+    "forward": 1.209605844237636,
+    "backward": 1.2345552899949817,
+    "training": 1.226870602758658
+  }
+}

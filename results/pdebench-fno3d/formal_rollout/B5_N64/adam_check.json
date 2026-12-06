@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "before_loss": 5728.03662109375,
+    "after_loss": 5720.29296875,
+    "prediction_after_update": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0
+    }
+  },
+  "packed_cuda": {
+    "before_loss": 5728.03662109375,
+    "after_loss": 5720.29296875,
+    "prediction_after_update": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0
+    }
+  },
+  "bridge": {
+    "before_loss": 5728.03662109375,
+    "after_loss": 5720.29296875,
+    "prediction_after_update": {
+      "relative_l2": 1.8810562479805492e-07,
+      "max_abs": 3.2782554626464844e-07
+    }
+  }
+}

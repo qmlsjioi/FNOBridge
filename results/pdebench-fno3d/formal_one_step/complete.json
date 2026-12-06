@@ -1,0 +1,104 @@
+[
+  {
+    "batch": 1,
+    "spatial": [
+      64,
+      64,
+      64
+    ],
+    "padded_spatial": [
+      64,
+      64,
+      70
+    ],
+    "width": 20,
+    "modes": [
+      12,
+      12,
+      12
+    ],
+    "gpu": {
+      "gpu_name_driver_free_util_limit": "NVIDIA A100-PCIE-40GB, 595.71.05, 37989 MiB, 84 %, 250.00 W",
+      "foreign_gpu_processes": 0
+    },
+    "peak_allocated_mib": 1658.16552734375,
+    "median_ms": {
+      "forward": {
+        "upstream": 3.9125759601593018,
+        "packed_cuda": 3.553920030593872,
+        "bridge": 3.4335999488830566
+      },
+      "backward": {
+        "upstream": 18.965120315551758,
+        "packed_cuda": 16.757503509521484,
+        "bridge": 4.614015817642212
+      },
+      "training": {
+        "upstream": 24.981247901916504,
+        "packed_cuda": 21.768447875976562,
+        "bridge": 9.9137282371521
+      }
+    },
+    "speedup_upstream_over_bridge": {
+      "forward": 1.1394967434782421,
+      "backward": 4.110328413491014,
+      "training": 2.5198641020134342
+    },
+    "speedup_packed_cuda_over_bridge": {
+      "forward": 1.035041962809312,
+      "backward": 3.6318695409424633,
+      "training": 2.19578823982671
+    }
+  },
+  {
+    "batch": 5,
+    "spatial": [
+      64,
+      64,
+      64
+    ],
+    "padded_spatial": [
+      64,
+      64,
+      70
+    ],
+    "width": 20,
+    "modes": [
+      12,
+      12,
+      12
+    ],
+    "gpu": {
+      "gpu_name_driver_free_util_limit": "NVIDIA A100-PCIE-40GB, 595.71.05, 34263 MiB, 91 %, 250.00 W",
+      "foreign_gpu_processes": 0
+    },
+    "peak_allocated_mib": 4860.70068359375,
+    "median_ms": {
+      "forward": {
+        "upstream": 18.51251220703125,
+        "packed_cuda": 18.240511894226074,
+        "bridge": 14.903552055358887
+      },
+      "backward": {
+        "upstream": 42.85183906555176,
+        "packed_cuda": 34.30847930908203,
+        "bridge": 27.473791122436523
+      },
+      "training": {
+        "upstream": 62.88256072998047,
+        "packed_cuda": 53.61151885986328,
+        "bridge": 43.74336051940918
+      }
+    },
+    "speedup_upstream_over_bridge": {
+      "forward": 1.2421543628167948,
+      "backward": 1.5597351990696589,
+      "training": 1.4375338333249252
+    },
+    "speedup_packed_cuda_over_bridge": {
+      "forward": 1.2239036591057038,
+      "backward": 1.2487712073003259,
+      "training": 1.2255921406878547
+    }
+  }
+]

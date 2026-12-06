@@ -1,0 +1,32 @@
+{
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "python": "3.12.3",
+  "tf32": false,
+  "cudnn_benchmark": false,
+  "initial_gpu": {
+    "gpu_name_driver_free_util_limit": "NVIDIA A100-PCIE-40GB, 595.71.05, 40439 MiB, 0 %, 250.00 W",
+    "foreign_gpu_processes": 0
+  },
+  "args": {
+    "output": "results/formal_one_step",
+    "batches": [
+      1,
+      5
+    ],
+    "grid": 64,
+    "modes": 12,
+    "seed": 6171,
+    "repeats": 12,
+    "warmups": 3,
+    "inner": 4,
+    "steps": 1,
+    "data": "DaRUS 164693",
+    "arms": [
+      "upstream",
+      "packed_cuda",
+      "bridge"
+    ]
+  }
+}
