@@ -1,0 +1,295 @@
+{
+  "phase": "formal",
+  "torch": "2.12.1+cu130",
+  "triton": "3.7.1",
+  "cudnn": 92000,
+  "cuda": "13.0",
+  "nvidia_smi": "NVIDIA A100-PCIE-40GB, 595.71.05, 250.00 W",
+  "case_arms": {
+    "b1_d32h32w32_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h32w32_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w64_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w64_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h32w32_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h32w32_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h32w32_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h32w32_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h32w32_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h32w32_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w64_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w64_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w64_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w64_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w64_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w64_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h64w64_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h64w64_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h64w64_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d32h64w64_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h64w64_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h64w64_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h64w64_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d32h64w64_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w32_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w32_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w32_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b1_d64h64w32_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w32_c20_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w32_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w32_c32_k8": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b4_d64h64w32_c32_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ],
+    "b5_d64h64w70_c20_k12": [
+      "cuda_libraries",
+      "v1",
+      "v2",
+      "library_scatter"
+    ]
+  },
+  "v2_schedule": {
+    "b1_d32h32w32_c32_k8": "scatter",
+    "b4_d32h32w32_c32_k8": "reduce",
+    "b1_d64h64w64_c32_k8": "scatter",
+    "b4_d64h64w64_c32_k8": "reduce",
+    "b1_d32h32w32_c20_k8": "reduce",
+    "b1_d32h32w32_c20_k12": "reduce",
+    "b1_d32h32w32_c32_k12": "scatter",
+    "b4_d32h32w32_c20_k8": "reduce",
+    "b4_d32h32w32_c20_k12": "reduce",
+    "b4_d32h32w32_c32_k12": "reduce",
+    "b1_d64h64w64_c20_k8": "reduce",
+    "b1_d64h64w64_c20_k12": "reduce",
+    "b1_d64h64w64_c32_k12": "scatter",
+    "b4_d64h64w64_c20_k8": "reduce",
+    "b4_d64h64w64_c20_k12": "reduce",
+    "b4_d64h64w64_c32_k12": "reduce",
+    "b1_d32h64w64_c20_k8": "reduce",
+    "b1_d32h64w64_c20_k12": "reduce",
+    "b1_d32h64w64_c32_k8": "scatter",
+    "b1_d32h64w64_c32_k12": "scatter",
+    "b4_d32h64w64_c20_k8": "reduce",
+    "b4_d32h64w64_c20_k12": "reduce",
+    "b4_d32h64w64_c32_k8": "reduce",
+    "b4_d32h64w64_c32_k12": "reduce",
+    "b1_d64h64w32_c20_k8": "reduce",
+    "b1_d64h64w32_c20_k12": "reduce",
+    "b1_d64h64w32_c32_k8": "scatter",
+    "b1_d64h64w32_c32_k12": "scatter",
+    "b4_d64h64w32_c20_k8": "reduce",
+    "b4_d64h64w32_c20_k12": "reduce",
+    "b4_d64h64w32_c32_k8": "reduce",
+    "b4_d64h64w32_c32_k12": "reduce",
+    "b5_d64h64w70_c20_k12": "reduce"
+  },
+  "v1_schedule": {
+    "b1_d32h32w32_c32_k8": "direct_pruned_sgemm",
+    "b4_d32h32w32_c32_k8": "direct_pruned",
+    "b1_d64h64w64_c32_k8": "direct_pruned_sgemm",
+    "b4_d64h64w64_c32_k8": "direct_pruned",
+    "b1_d32h32w32_c20_k8": "direct_pruned_sgemm",
+    "b1_d32h32w32_c20_k12": "direct_sgemm",
+    "b1_d32h32w32_c32_k12": "direct_sgemm",
+    "b4_d32h32w32_c20_k8": "direct_pruned",
+    "b4_d32h32w32_c20_k12": "direct",
+    "b4_d32h32w32_c32_k12": "direct",
+    "b1_d64h64w64_c20_k8": "direct_pruned_sgemm",
+    "b1_d64h64w64_c20_k12": "direct_pruned_sgemm",
+    "b1_d64h64w64_c32_k12": "direct_pruned_sgemm",
+    "b4_d64h64w64_c20_k8": "direct_pruned",
+    "b4_d64h64w64_c20_k12": "direct_pruned",
+    "b4_d64h64w64_c32_k12": "direct_pruned",
+    "b1_d32h64w64_c20_k8": "direct_pruned_sgemm",
+    "b1_d32h64w64_c20_k12": "direct_pruned_sgemm",
+    "b1_d32h64w64_c32_k8": "direct_pruned_sgemm",
+    "b1_d32h64w64_c32_k12": "direct_pruned_sgemm",
+    "b4_d32h64w64_c20_k8": "direct_pruned",
+    "b4_d32h64w64_c20_k12": "direct_pruned",
+    "b4_d32h64w64_c32_k8": "direct_pruned",
+    "b4_d32h64w64_c32_k12": "direct_pruned",
+    "b1_d64h64w32_c20_k8": "direct_pruned_sgemm",
+    "b1_d64h64w32_c20_k12": "direct_sgemm",
+    "b1_d64h64w32_c32_k8": "direct_pruned_sgemm",
+    "b1_d64h64w32_c32_k12": "direct_sgemm",
+    "b4_d64h64w32_c20_k8": "direct_pruned",
+    "b4_d64h64w32_c20_k12": "direct",
+    "b4_d64h64w32_c32_k8": "direct_pruned",
+    "b4_d64h64w32_c32_k12": "direct",
+    "b5_d64h64w70_c20_k12": "direct_pruned"
+  },
+  "tf32": false,
+  "dtype": "FP32/complex64",
+  "layout": "NCDHW",
+  "reference": "FP64 four quadrants, rel-L2 spectral and full output <=1e-4",
+  "timing": "CUDA graph and CUDA events, complete forward through exact GELU, ratio of medians of trial medians",
+  "trials": 8,
+  "samples": 5,
+  "target_ms": 60.0,
+  "core_sha256": {
+    "benchmark_fnobridge_3d_forward.py": "d3a8f6f2a0d2d5381f761cc918f5f52adee1e4b1531f8dd198111a37cac0fe90",
+    "direct_forward.py": "c47527332c92b7697b3677e2c5b9f18f05d13bcc11b340dc30434b664340fd65",
+    "candidate.py": "a0462b1e9f09eba50c6e5e76922fb2054b0d650b5671cb1f2937295027fe27a3",
+    "frozen_policy.py": "42510f22c81cdec87deb39c0ed8301566d759e7214251cf2c0ee6ed542dde14c",
+    "frozen_v2.py": "f1b1b23ca696da2fcf780cff7770933ec0d20f1d20cc898c940aebcc77761189"
+  },
+  "manifest_sha256": "5d4fa56ccd7d182fe1a93a0ed2df59323f375855347a993a4fc37d5c86ade22a",
+  "gpu_name": "NVIDIA A100-PCIE-40GB"
+}

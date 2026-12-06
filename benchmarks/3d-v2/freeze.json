@@ -1,0 +1,54 @@
+{
+  "study": "Original fixed 32 synthetic sweep and one separately reported PDEBench-shaped synthetic anchor.",
+  "arms": [
+    "cuda_libraries",
+    "v1",
+    "v2",
+    "library_scatter"
+  ],
+  "trials": 8,
+  "samples": 5,
+  "target_ms": 60,
+  "v2": "Reuse the v1 FFT and pointwise schedules. If channels <=32, B<=8 and either B>1 or channel width <32, use fused FP32 frequency-specific contraction. Otherwise retain cuBLAS and use scatter with zero fill in one pass.",
+  "control": "library_scatter uses the same v1 schedule but fuses scatter and zero broadcasting, keeping all channel products in cuBLAS for all cases.",
+  "raw_ratio": "times within each matched shape, median of 8 trial medians, alternating rotation and reversal so each of 4 arms has each order position exactly twice.",
+  "prior_v1_pilot_indices": [
+    0,
+    9,
+    2,
+    15,
+    20,
+    23,
+    25,
+    30
+  ],
+  "v2_pilot1_indices": [
+    8,
+    9,
+    5,
+    6,
+    25,
+    31,
+    7,
+    15
+  ],
+  "v2_pilot2_indices": [
+    8,
+    9,
+    25,
+    7,
+    20,
+    15,
+    0,
+    2,
+    23
+  ],
+  "core_sha256": {
+    "benchmark_fnobridge_3d_forward.py": "d3a8f6f2a0d2d5381f761cc918f5f52adee1e4b1531f8dd198111a37cac0fe90",
+    "direct_forward.py": "c47527332c92b7697b3677e2c5b9f18f05d13bcc11b340dc30434b664340fd65",
+    "candidate.py": "a0462b1e9f09eba50c6e5e76922fb2054b0d650b5671cb1f2937295027fe27a3",
+    "frozen_policy.py": "42510f22c81cdec87deb39c0ed8301566d759e7214251cf2c0ee6ed542dde14c",
+    "frozen_v2.py": "f1b1b23ca696da2fcf780cff7770933ec0d20f1d20cc898c940aebcc77761189"
+  },
+  "manifest_sha256": "5d4fa56ccd7d182fe1a93a0ed2df59323f375855347a993a4fc37d5c86ade22a"
+}
