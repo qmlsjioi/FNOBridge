@@ -1,0 +1,26 @@
+{
+  "backend_order": [
+    "cuda_libraries",
+    "fnobridge_common",
+    "fnobridge_width_pruned"
+  ],
+  "oracle_selection": false,
+  "dtype": "float32/complex64; TF32 disabled",
+  "input_layout": "NCDHW",
+  "mode_support": "4 disjoint Kd x Kh x Kw blocks; weights per frequency",
+  "timing": "CUDA-event steady-state complete layer, input through post-GELU; CUDA Graphs; alternating rotated backend order",
+  "baseline": "cuFFT rank-3, four direct ATen copies into final mode-major layout, single cuBLAS batched GEMM, four direct scatter copies, cuFFT rank-3 inverse, cuDNN conv3d 1x1x1, separate add+bias+exact GELU",
+  "common": "full rank-3 cuFFT; one indexed four-block gather/scatter per direction, same cuBLAS and cuDNN, fused inverse normalization+add+bias+exact GELU",
+  "pruned": "common data bridge with width RFFT, contiguous first Kw columns, 2D FFT along D/H; inverse 2D FFT on Kw then full width IRFFT. Depth/height modes selected by gather/scatter",
+  "initialization": "fixed per-case seed in manifest; same inputs and weights for all arms",
+  "validation": "per shape and arm after graph replay: complete output and normalized spectral branch vs independent FP64 four-block einsum reference",
+  "relative_l2_threshold": 0.0001,
+  "trials": 6,
+  "samples": 5,
+  "target_ms": 75.0,
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "triton": "3.7.1"
+}

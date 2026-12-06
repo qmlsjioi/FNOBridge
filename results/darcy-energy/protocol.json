@@ -1,0 +1,28 @@
+{
+  "python": "3.10.12",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "cudnn": 91002,
+  "training_initialization_seed": 20260720,
+  "configuration": "4 Darcy layers, 85x85 inputs padded to 94x94, C=32, K=12",
+  "fp32_complex64": true,
+  "tf32": false,
+  "cuda_graph": false,
+  "training_step": "zero_grad, model forward, mean MSE, backward, eager Adam.step",
+  "training_policy": "cublas_skip_separable_fft",
+  "training_lr": 0.0001,
+  "gpu_resident_inputs": true,
+  "measurement": "NVML total board energy delta, synchronized, no idle subtraction; host wall time",
+  "pairing": "identical iterations and warmup counts, alternating order; fresh model and Adam for each training window",
+  "batches": [
+    1,
+    4,
+    20
+  ],
+  "phases": [
+    "inference",
+    "training"
+  ],
+  "replicates": 5,
+  "target_seconds": 30.0
+}

@@ -1,0 +1,24 @@
+{
+  "frozen_utc": "2026-12-06T17:55:47.780653+00:00",
+  "source_sha256": {
+    "benchmark.py": "044fd9a0a31866dd703a3fc59e9dc3d769fbbda33f93dfe0eeb07a1ba2a16dc6",
+    "benchmark_fnobridge_3d_forward.py": "d3a8f6f2a0d2d5381f761cc918f5f52adee1e4b1531f8dd198111a37cac0fe90",
+    "direct_forward.py": "c47527332c92b7697b3677e2c5b9f18f05d13bcc11b340dc30434b664340fd65",
+    "frozen_policy.py": "42510f22c81cdec87deb39c0ed8301566d759e7214251cf2c0ee6ed542dde14c",
+    "verify_formal.py": "cca54ffd546c28f93790f8c0523dc577251cfff14c6b2bb406771af5c8cd8d72"
+  },
+  "manifest_sha256": "5d4fa56ccd7d182fe1a93a0ed2df59323f375855347a993a4fc37d5c86ade22a",
+  "basis": "8 exploratory shapes. If 2*Kw <= W//2+1 use split width/DH transforms, otherwise direct rank-3. B=1 uses cuBLAS FP32 SGEMM for skip; larger B uses the original cuDNN skip. No per-shape lookup.",
+  "pilot_frozen_choices": {
+    "b1_d32h32w32_c32_k8": 1.8815226985152533,
+    "b4_d32h32w32_c32_k12": 1.2480788769539788,
+    "b1_d64h64w64_c32_k8": 2.3590462552914175,
+    "b4_d64h64w64_c32_k12": 1.850519070697556,
+    "b4_d32h64w64_c20_k8": 2.0174580404710345,
+    "b4_d32h64w64_c32_k12": 1.8031476723784228,
+    "b1_d64h64w32_c20_k12": 1.3363246093906946,
+    "b4_d64h64w32_c32_k8": 1.7498884791715643
+  },
+  "pilot_frozen_geomean": 1.748104769232807,
+  "formal": "33 head-to-head configurations with identical baseline, inputs, and FP64 checks. Six trials, five samples, 75 ms target; first 32 sweep, final anchor separate."
+}

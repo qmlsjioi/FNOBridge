@@ -1,0 +1,34 @@
+{
+  "groups": {
+    "sweep": {
+      "configurations": 32,
+      "wins": 32,
+      "geomean": 1.6148487288730633,
+      "median": 1.5976720548572731,
+      "minimum": 1.1911665071253301,
+      "maximum": 2.3577351288965964,
+      "losses": []
+    },
+    "pdebench_3dcfd": {
+      "configurations": 1,
+      "wins": 1,
+      "geomean": 1.766956856320174,
+      "median": 1.766956856320174,
+      "minimum": 1.766956856320174,
+      "maximum": 1.766956856320174,
+      "losses": []
+    }
+  },
+  "raw_samples": 1980,
+  "verified_accuracy_checks": 66,
+  "max_spectral_rel_l2_all": 4.321852276972264e-07,
+  "max_output_rel_l2_all": 2.629514614590456e-07,
+  "gpu_audits": 264,
+  "audits_with_foreign_processes": 0,
+  "backend_counts": {
+    "direct_pruned_sgemm": 12,
+    "direct_pruned": 13,
+    "direct_sgemm": 4,
+    "direct": 4
+  }
+}

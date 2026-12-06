@@ -1,0 +1,504 @@
+{
+  "name": "autospectral_cross_device_rule_pruning_v3",
+  "date": "2026-05-27",
+  "device_scope": "cross_device_a100_rtx4090_rtx2080ti_v3",
+  "execution_mode": "exact",
+  "coarse_candidates": [
+    "full_fft",
+    "hybrid_fft_gather",
+    "native_highk_library_skip"
+  ],
+  "excluded_from_v0_auto": [
+    "direct_lowmode",
+    "direct_idft",
+    "pruned_fft",
+    "pruned_height_direct_width",
+    "direct_bmm_layout_gather",
+    "tail_rowvec",
+    "custom_skip_kernels",
+    "stream_overlap"
+  ],
+  "derived_feature_buckets": {
+    "mode_ratio_class": {
+      "low_leq": 0.0625,
+      "mid_leq": 0.125
+    },
+    "fft_class": [
+      "power2",
+      "fft_friendly_composite"
+    ],
+    "shape_class": [
+      "square",
+      "nonsquare"
+    ],
+    "channel_class": [
+      "square_channels",
+      "rect_channels"
+    ],
+    "device_scope_class": [
+      "a100",
+      "rtx4090",
+      "rtx2080ti",
+      "other"
+    ],
+    "device_coarse_class": [
+      "datacenter_large",
+      "consumer_24g",
+      "consumer_11g",
+      "datacenter_like",
+      "prosumer_like",
+      "other"
+    ]
+  },
+  "coarse_family_rules": [
+    {
+      "name": "a100_power2_highratio_native_default",
+      "if": {
+        "device_scope_class": "a100",
+        "fft_class": "power2",
+        "mode_ratio_class": "high"
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "a100_composite_keep_fft_and_native",
+      "if": {
+        "device_scope_class": "a100",
+        "fft_class": "fft_friendly_composite"
+      },
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "a100_lowratio_uncertain_reopen_hybrid",
+      "if": {
+        "device_scope_class": "a100",
+        "fft_min_ge": 256,
+        "mode_ratio_class": "low",
+        "work_ge": 32
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_pressure_prefers_chunkable_native_or_fft",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "irregular_padded_fft": false,
+        "device_memory_budget_class_in": [
+          "medium"
+        ],
+        "memory_budget_class_in": [
+          "high",
+          "oom_risk"
+        ]
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_power2_highratio_native_default",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "fft_class": "power2",
+        "mode_ratio_class": "high"
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_power2_highratio_bs1_reopen_hybrid",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "fft_class": "power2",
+        "mode_ratio_class": "high",
+        "batch_size_eq": 1
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_power2_highratio_bs4_c128_reopen_hybrid",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "fft_class": "power2",
+        "mode_ratio_class": "high",
+        "batch_size_eq": 4,
+        "max_channels_eq": 128
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_rect_lowmid_reopen_all",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "channel_class": "rect_channels",
+        "mode_ratio_class_in": [
+          "low",
+          "mid"
+        ]
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_nonsquare_lowmid_reopen_all",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "shape_class": "nonsquare",
+        "mode_ratio_class_in": [
+          "low",
+          "mid"
+        ]
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx4090_irregular_padded_fft_conservative",
+      "if": {
+        "device_scope_class": "rtx4090",
+        "irregular_padded_fft": true
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather"
+      ]
+    },
+    {
+      "name": "rtx2080ti_pressure_prefers_chunkable_native_or_fft",
+      "if": {
+        "device_scope_class": "rtx2080ti",
+        "memory_budget_class_in": [
+          "high",
+          "oom_risk"
+        ]
+      },
+      "replace": true,
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx2080ti_lowratio_uncertain_region",
+      "if": {
+        "device_scope_class": "rtx2080ti",
+        "fft_min_ge": 256,
+        "mode_ratio_class": "low",
+        "work_ge": 32
+      },
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "rtx2080ti_highratio_region",
+      "if": {
+        "device_scope_class": "rtx2080ti",
+        "mode_ratio_class": "high"
+      },
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ],
+      "drop_first": [
+        "hybrid_fft_gather"
+      ]
+    },
+    {
+      "name": "rtx2080ti_fft_friendly_composite_region",
+      "if": {
+        "device_scope_class": "rtx2080ti",
+        "fft_class": "fft_friendly_composite"
+      },
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "other_lowratio_uncertain_region",
+      "if": {
+        "device_scope_class": "other",
+        "fft_min_ge": 256,
+        "mode_ratio_class": "low",
+        "work_ge": 32
+      },
+      "keep": [
+        "full_fft",
+        "hybrid_fft_gather",
+        "native_highk_library_skip"
+      ]
+    },
+    {
+      "name": "other_highratio_region",
+      "if": {
+        "device_scope_class": "other",
+        "mode_ratio_class": "high"
+      },
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ],
+      "drop_first": [
+        "hybrid_fft_gather"
+      ]
+    },
+    {
+      "name": "other_fft_friendly_composite_region",
+      "if": {
+        "device_scope_class": "other",
+        "fft_class": "fft_friendly_composite"
+      },
+      "keep": [
+        "full_fft",
+        "native_highk_library_skip"
+      ]
+    }
+  ],
+  "native_internal_rules": {
+    "gather_impl": [
+      {
+        "if": {
+          "max_channels_ge": 64
+        },
+        "set": "tiled32x8"
+      },
+      {
+        "else": true,
+        "set": "generic"
+      }
+    ],
+    "scatter_impl": [
+      {
+        "if": {
+          "device_scope_class": "rtx4090",
+          "irregular_padded_fft": true
+        },
+        "set": "memset_scatter"
+      },
+      {
+        "if": {
+          "device_scope_class": "rtx4090",
+          "shape_class": "nonsquare",
+          "max_channels_ge": 128
+        },
+        "set": "memset_scatter"
+      },
+      {
+        "if": {
+          "fft_class": "power2",
+          "shape_class": "square",
+          "batch_size_eq": 1,
+          "max_channels_ge": 64,
+          "modes_w_ge": 96
+        },
+        "set": "zero_full"
+      },
+      {
+        "if": {
+          "fft_class": "power2",
+          "shape_class": "square",
+          "batch_size_eq": 4,
+          "max_channels_ge": 64,
+          "modes_w_ge": 64,
+          "memory_budget_class_in": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "set": "zero_full"
+      },
+      {
+        "else": true,
+        "set": "memset_scatter"
+      }
+    ],
+    "inverse_backend": [
+      {
+        "if": {
+          "device_scope_class": "rtx4090",
+          "irregular_padded_fft": true
+        },
+        "set": "direct_idft"
+      },
+      {
+        "default": "cufft_c2r"
+      }
+    ],
+    "skip_conv_impl_allowed": [
+      "functional",
+      "cudnn_out_fused_bias"
+    ],
+    "tail_impl_allowed": [
+      "flat",
+      "scatter_irfft2_skip_out",
+      "scatter_irfft2_skip_bias_out"
+    ]
+  },
+  "narrow_native_templates": [],
+  "autotune_policy": {
+    "default_relative_margin": 0.08,
+    "relative_margin_rules": [
+      {
+        "if": {
+          "device_scope_class": "a100"
+        },
+        "set": 0.06
+      },
+      {
+        "if": {
+          "device_scope_class": "rtx4090"
+        },
+        "set": 0.12
+      },
+      {
+        "if": {
+          "device_scope_class": "rtx2080ti"
+        },
+        "set": 0.14
+      },
+      {
+        "if": {
+          "device_scope_class": "rtx4090",
+          "batch_size_ge": 4,
+          "max_channels_ge": 128,
+          "fft_min_ge": 256
+        },
+        "set": 0.16
+      },
+      {
+        "if": {
+          "device_scope_class": "rtx2080ti",
+          "batch_size_ge": 8,
+          "max_channels_ge": 128,
+          "fft_min_ge": 320
+        },
+        "set": 0.18
+      },
+      {
+        "if": {
+          "device_scope_class": "rtx4090",
+          "irregular_padded_fft": true
+        },
+        "set": 0.18
+      }
+    ],
+    "force_rules": [
+      {
+        "name": "a100_lowratio_uncertain_region",
+        "if": {
+          "device_scope_class": "a100",
+          "fft_min_ge": 256,
+          "mode_ratio_class": "low",
+          "work_ge": 32
+        }
+      },
+      {
+        "name": "a100_high_pressure_region",
+        "if": {
+          "device_scope_class": "a100",
+          "memory_budget_class_in": [
+            "high",
+            "oom_risk"
+          ]
+        }
+      },
+      {
+        "name": "rtx4090_irregular_or_composite_region",
+        "if": {
+          "device_scope_class": "rtx4090",
+          "irregular_padded_fft": true
+        }
+      },
+      {
+        "name": "rtx4090_rect_channel_region",
+        "if": {
+          "device_scope_class": "rtx4090",
+          "channel_class": "rect_channels"
+        }
+      },
+      {
+        "name": "rtx4090_high_pressure_native_vs_fft_region",
+        "if": {
+          "device_scope_class": "rtx4090",
+          "batch_size_ge": 4,
+          "max_channels_ge": 128,
+          "fft_min_ge": 256
+        }
+      },
+      {
+        "name": "rtx4090_c64_square_power2_midhigh_native_vs_fft_region",
+        "if": {
+          "device_scope_class": "rtx4090",
+          "channel_class": "square_channels",
+          "shape_class": "square",
+          "fft_class": "power2",
+          "batch_size_ge": 4,
+          "max_channels_eq": 64,
+          "mode_ratio_class_in": [
+            "mid",
+            "high"
+          ]
+        }
+      },
+      {
+        "name": "rtx2080ti_high_pressure_native_vs_fft_region",
+        "if": {
+          "device_scope_class": "rtx2080ti",
+          "batch_size_ge": 8,
+          "max_channels_ge": 128,
+          "fft_min_ge": 320
+        }
+      },
+      {
+        "name": "rtx2080ti_memory_pressure_region",
+        "if": {
+          "device_scope_class": "rtx2080ti",
+          "memory_budget_class_in": [
+            "high",
+            "oom_risk"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1872" height="830" viewBox="16 10 1872 830">
+  <defs>
+    <marker id="arrow-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#60758a"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#b95749"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#35739d"/>
+    </marker>
+    <marker id="arrow-light-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#8db8d3"/>
+    </marker>
+
+    <!-- Tensor prototypes follow the complete-FNO style of Fig. 3. -->
+    <g id="spatial">
+      <rect x="8" y="-8" width="64" height="64" rx="3" fill="#e8edf2" stroke="#8798aa" stroke-width="2"/>
+      <rect x="4" y="-4" width="64" height="64" rx="3" fill="#f0f3f6" stroke="#74889c" stroke-width="2"/>
+      <rect width="64" height="64" rx="3" fill="#f8fafb"/>
+      <path d="M16,0 V64 M32,0 V64 M48,0 V64 M0,16 H64 M0,32 H64 M0,48 H64" fill="none" stroke="#9eacba" stroke-width="2.2"/>
+      <rect width="64" height="64" rx="3" fill="none" stroke="#60758a" stroke-width="2.8"/>
+    </g>
+    <g id="spectrum">
+      <rect x="8" y="-8" width="54" height="108" rx="3" fill="#e8edf2" stroke="#8798aa" stroke-width="2"/>
+      <rect x="4" y="-4" width="54" height="108" rx="3" fill="#f0f3f6" stroke="#74889c" stroke-width="2"/>
+      <rect width="54" height="108" rx="3" fill="#f8fafb"/>
+      <rect width="36" height="18" fill="#f7ca70"/><rect y="90" width="36" height="18" fill="#e9a84c"/>
+      <path d="M18,0 V108 M36,0 V108 M0,18 H54 M0,36 H54 M0,54 H54 M0,72 H54 M0,90 H54" fill="none" stroke="#9eacba" stroke-width="2.2"/>
+      <rect width="54" height="108" rx="3" fill="none" stroke="#60758a" stroke-width="2.8"/>
+    </g>
+    <g id="zero-spectrum">
+      <use href="#spectrum"/>
+      <text x="27" y="68" class="zero">0</text>
+    </g>
+    <g id="packed">
+      <rect width="60" height="40" fill="#fbe1a5"/><rect y="40" width="60" height="40" fill="#f5c37b"/>
+      <path d="M20,0 V80 M40,0 V80 M0,20 H60 M0,40 H60 M0,60 H60" fill="none" stroke="#b97818" stroke-width="2.5"/>
+      <rect width="60" height="80" rx="3" fill="none" stroke="#b97818" stroke-width="3"/>
+    </g>
+    <g id="weight">
+      <rect x="6" y="-6" width="44" height="44" rx="3" fill="#e9edf1" stroke="#8798aa" stroke-width="1.8"/>
+      <rect width="44" height="44" rx="3" fill="#f4f6f8"/>
+      <path d="M14.67,0 V44 M29.33,0 V44 M0,14.67 H44 M0,29.33 H44" fill="none" stroke="#8798aa" stroke-width="2"/>
+      <rect width="44" height="44" rx="3" fill="none" stroke="#60758a" stroke-width="2.5"/>
+    </g>
+    <g id="band-top">
+      <rect x="5" y="-4" width="42" height="20" rx="2" fill="#e8edf2" stroke="#8798aa" stroke-width="1.5"/>
+      <rect x="2.5" y="-2" width="42" height="20" rx="2" fill="#f2d596" stroke="#bf8330" stroke-width="1.5"/>
+      <rect width="42" height="20" rx="2" fill="#ffe7ad" stroke="#b9791a" stroke-width="2"/>
+      <path d="M21,0 V20" stroke="#b9791a" stroke-width="1.7"/>
+    </g>
+    <g id="band-bottom">
+      <rect x="5" y="-4" width="42" height="20" rx="2" fill="#e8edf2" stroke="#8798aa" stroke-width="1.5"/>
+      <rect x="2.5" y="-2" width="42" height="20" rx="2" fill="#e7b66f" stroke="#b67522" stroke-width="1.5"/>
+      <rect width="42" height="20" rx="2" fill="#f5c67d" stroke="#ad6c18" stroke-width="2"/>
+      <path d="M21,0 V20" stroke="#ad6c18" stroke-width="1.7"/>
+    </g>
+    <g id="flat-top">
+      <rect width="56" height="28" rx="2" fill="#ffe7ad" stroke="#b9791a" stroke-width="2"/>
+      <path d="M18.67,0 V28 M37.33,0 V28 M0,14 H56" fill="none" stroke="#b9791a" stroke-width="1.7"/>
+    </g>
+    <g id="flat-bottom">
+      <rect width="56" height="28" rx="2" fill="#f5c67d" stroke="#ad6c18" stroke-width="2"/>
+      <path d="M18.67,0 V28 M37.33,0 V28 M0,14 H56" fill="none" stroke="#ad6c18" stroke-width="1.7"/>
+    </g>
+
+    <style>
+      .row-title{font:700 32px Arial,Helvetica,sans-serif;fill:#a94d40}.row-blue{fill:#3f6f94}
+      .zone-title{font:700 30px Arial,Helvetica,sans-serif;fill:#000000;text-anchor:middle}
+      .op{font:700 28px Arial,Helvetica,sans-serif;fill:#53687d;text-anchor:middle}
+      .op-red{font:700 26px Arial,Helvetica,sans-serif;fill:#ae5143;text-anchor:middle}
+      .op-blue{font:700 28px Arial,Helvetica,sans-serif;fill:#35739d;text-anchor:middle}
+      .tensor{font:italic 26px Arial,Helvetica,sans-serif;fill:#52697e;text-anchor:middle}
+      .dim{font:24px Arial,Helvetica,sans-serif;fill:#536b80;text-anchor:middle}
+      .small{font:26px Arial,Helvetica,sans-serif;fill:#405466;text-anchor:middle}
+      .small-red{font:24px Arial,Helvetica,sans-serif;fill:#ae5143;text-anchor:middle}
+      .small-blue{font:700 26px Arial,Helvetica,sans-serif;fill:#35739d;text-anchor:middle}
+      .endpoint-red{font:700 24px Arial,Helvetica,sans-serif;fill:#ae5143;text-anchor:middle}
+      .optional-tag{fill:#f7fbfe;stroke:#5f91b4;stroke-width:1.7;stroke-dasharray:5 4}
+      .optional-text{font:700 26px Arial,Helvetica,sans-serif;fill:#35739d;text-anchor:middle}
+      .optional-link{fill:none;stroke:#5f91b4;stroke-width:1.5;stroke-dasharray:4 4}
+      .spectral-op{font:700 28px Arial,Helvetica,sans-serif;fill:#53687d;text-anchor:middle}
+      .zero{font:700 32px Arial,Helvetica,sans-serif;fill:#a8b3be;text-anchor:middle}
+      .gray-flow{fill:none;stroke:#60758a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-gray)}
+      .red-flow{fill:none;stroke:#b95749;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-red)}
+      .blue-flow{fill:none;stroke:#35739d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow-blue)}
+      .callout{fill:#eef6fb;fill-opacity:.56;stroke:#afcadc;stroke-width:2}.callout-link{fill:none;stroke:#8db8d3;stroke-width:2.2;stroke-linecap:round;marker-end:url(#arrow-light-blue)}
+      .vendor-bg{fill:#fcfaf9}.bridge-bg{fill:#f4f8fb}
+      .endpoint{fill:#edf5fa;stroke:#35739d;stroke-width:2.5}.join{fill:#fff7f4;stroke:#b95749;stroke-width:2.4}
+    </style>
+  </defs>
+
+  <rect width="1900" height="850" fill="#fff"/>
+  <rect class="vendor-bg" x="8" y="48" width="1884" height="360" rx="6"/>
+  <rect class="bridge-bg" x="8" y="420" width="1884" height="400" rx="6"/>
+
+  <!-- Compact callouts connect each CUDA-library bridge to its FNOBridge replacement. -->
+  <text class="zone-title" x="460.5" y="42">FFT → GEMM</text>
+  <text class="zone-title" x="1083.5" y="42">GEMM → iFFT</text>
+  <text class="zone-title" x="1675" y="42">Spatial endpoint</text>
+  <rect class="callout" x="288" y="108" width="351" height="142" rx="8"/>
+  <path class="callout-link" d="M460.5,250 V493"/>
+  <rect class="callout" x="911" y="108" width="351" height="142" rx="8"/>
+  <path class="callout-link" d="M1083.5,250 V493"/>
+  <rect class="callout" x="1468" y="108" width="336" height="274" rx="8"/>
+  <path class="callout-link" d="M1657,382 V562"/>
+
+  <!-- CUDA-library composition: complete forward FNO with all interface states. -->
+  <text class="row-title" x="24" y="88">CUDA libs</text>
+  <use href="#spatial" x="32" y="146"/><text class="tensor" x="60" y="252">x</text><text class="dim" x="60" y="284">[C,H,W]</text>
+  <path class="gray-flow" d="M104,178 H212"/><text class="op" x="158" y="165">FFT</text>
+  <use href="#spectrum" x="220" y="124"/><text class="tensor" x="247" y="252">X</text><text class="dim" x="247" y="284">[C,H,W<tspan baseline-shift="sub" font-size="17">f</tspan>]</text>
+
+  <!-- 1: slice and permute views; two copies write the bands into packed storage. -->
+  <path class="red-flow" d="M282,145 H356"/><path class="red-flow" d="M282,213 H356"/>
+  <text class="op-red" x="319" y="187">slice</text>
+  <use href="#band-top" x="364" y="135"/><use href="#band-bottom" x="364" y="203"/>
+  <text class="dim" x="385" y="284">[C,K<tspan baseline-shift="sub" font-size="17">h</tspan>,K<tspan baseline-shift="sub" font-size="17">w</tspan>]</text>
+  <path class="red-flow" d="M411,145 H500"/><path class="red-flow" d="M411,213 H500"/>
+  <text class="op-red" x="455.5" y="187">permute</text>
+  <use href="#flat-top" x="508" y="131"/><use href="#flat-bottom" x="508" y="199"/>
+  <text class="dim" x="536" y="284">[K<tspan baseline-shift="sub" font-size="17">h</tspan>,K<tspan baseline-shift="sub" font-size="17">w</tspan>,C]</text>
+  <path class="red-flow" d="M564,145 H639"/><path class="red-flow" d="M564,213 H639"/>
+  <text class="op-red" x="601.5" y="187">copy</text>
+  
+  <use href="#packed" x="647" y="138"/><text class="tensor" x="677" y="244">X<tspan baseline-shift="sub" font-size="19">K</tspan></text><text class="dim" x="677" y="284">[P,C]</text>
+
+  <path class="gray-flow" d="M707,178 H837"/><text class="op" x="772" y="165">GEMM</text>
+  <use href="#weight" x="750" y="78"/><text class="tensor" x="772" y="68">W<tspan baseline-shift="sub" font-size="19">K</tspan></text><path class="gray-flow" d="M772,122 V146"/>
+  <use href="#packed" x="845" y="138"/><text class="tensor" x="875" y="244">Y<tspan baseline-shift="sub" font-size="19">K</tspan></text><text class="dim" x="875" y="284">[P,C]</text>
+
+  <!-- 2: split packed modes, permute both bands, and copy them into a zero inverse spectrum. -->
+  <path class="red-flow" d="M905,145 H979"/><path class="red-flow" d="M905,213 H979"/>
+  <text class="op-red" x="942" y="187">split</text>
+  <use href="#flat-top" x="987" y="131"/><use href="#flat-bottom" x="987" y="199"/>
+  <text class="dim" x="1015" y="284">[K<tspan baseline-shift="sub" font-size="17">h</tspan>K<tspan baseline-shift="sub" font-size="17">w</tspan>,C]</text>
+  <path class="red-flow" d="M1043,145 H1132"/><path class="red-flow" d="M1043,213 H1132"/>
+  <text class="op-red" x="1087.5" y="187">permute</text>
+  <use href="#band-top" x="1140" y="135"/><use href="#band-bottom" x="1140" y="203"/>
+  <text class="dim" x="1161" y="284">[C,K<tspan baseline-shift="sub" font-size="17">h</tspan>,K<tspan baseline-shift="sub" font-size="17">w</tspan>]</text>
+  <path class="red-flow" d="M1187,145 H1262"/><path class="red-flow" d="M1187,213 H1262"/>
+  <text class="op-red" x="1224.5" y="187">copy</text>
+  <use href="#zero-spectrum" x="1270" y="124"/><text class="small" x="1297" y="252">inverse</text><text class="dim" x="1297" y="284">[C,H,W<tspan baseline-shift="sub" font-size="17">f</tspan>]</text>
+
+  <path class="gray-flow" d="M1332,178 H1390"/><text class="op" x="1371" y="132">iFFT</text>
+  <use href="#spatial" x="1398" y="146"/><text class="tensor" x="1430" y="232">y<tspan baseline-shift="sub" font-size="19">s</tspan></text>
+
+  <!-- Full spatial branch and the unfused endpoint. -->
+  <path class="gray-flow" d="M104,202 V342 H1390"/><text class="op" x="800" y="330">1×1 conv</text>
+  <use href="#spatial" x="1398" y="310"/><text class="tensor" x="1430" y="396">y<tspan baseline-shift="sub" font-size="19">skip</tspan></text>
+  <path class="red-flow" d="M1462,178 H1507"/><path class="red-flow" d="M1462,342 H1507"/>
+  <text class="endpoint-red" x="1492" y="136">scale</text><text class="endpoint-red" x="1492" y="300">+ bias</text>
+  <use href="#spatial" x="1515" y="146"/><use href="#spatial" x="1515" y="310"/>
+  <path class="red-flow" d="M1579,178 L1595,225"/><path class="red-flow" d="M1579,342 L1595,245"/>
+  <circle class="join" cx="1608" cy="235" r="14"/><path d="M1600,235 H1616 M1608,227 V243" fill="none" stroke="#b95749" stroke-width="2.4"/>
+  <path class="red-flow" d="M1622,235 H1652"/><use href="#spatial" x="1660" y="203"/>
+  <path class="red-flow" d="M1724,235 H1804"/><text class="op-red" x="1764" y="221">GELU</text>
+  <use href="#spatial" x="1812" y="203"/><text class="tensor" x="1844" y="289">y</text>
+
+  <!-- FNOBridge: same complete FNO, with the three interface regions collapsed. -->
+  <text class="row-title row-blue" x="24" y="446">FNOBridge</text>
+  <use href="#spatial" x="32" y="506"/><text class="tensor" x="60" y="612">x</text>
+  <path class="blue-flow" d="M104,538 H212"/><text class="op" x="158" y="525">FFT</text>
+  <path class="optional-link" d="M158,546 V616"/>
+  <rect class="optional-tag" x="110" y="624" width="200" height="76" rx="5"/>
+  <text class="optional-text" x="210" y="653">mode-support</text><text class="optional-text" x="210" y="687">pruning</text>
+  <use href="#spectrum" x="220" y="484"/><text class="tensor" x="247" y="612">X</text>
+
+  <path class="blue-flow" d="M282,538 H639"/><text class="op-blue" x="460.5" y="517">tiled gather</text><text class="small" x="460.5" y="579">both bands → [P,C]</text>
+  <use href="#packed" x="647" y="498"/><text class="tensor" x="677" y="604">X<tspan baseline-shift="sub" font-size="19">K</tspan></text>
+  <path class="gray-flow" d="M707,538 H837"/><text class="spectral-op" x="772" y="525">GEMM</text>
+  <path class="optional-link" d="M772,546 V616"/>
+  <rect class="optional-tag" x="668" y="624" width="208" height="76" rx="5"/>
+  <text class="optional-text" x="772" y="653">selected-mode</text><text class="optional-text" x="772" y="687">mapping</text>
+  <use href="#weight" x="750" y="438"/><text class="tensor" x="772" y="428">W<tspan baseline-shift="sub" font-size="19">K</tspan></text><path class="gray-flow" d="M772,482 V506"/>
+  <use href="#packed" x="845" y="498"/><text class="tensor" x="875" y="604">Y<tspan baseline-shift="sub" font-size="19">K</tspan></text>
+
+  <path class="blue-flow" d="M905,538 H1262"/><text class="op-blue" x="1083.5" y="517">indexed scatter</text><text class="small" x="1083.5" y="579">p → (h,w)</text>
+  <use href="#zero-spectrum" x="1270" y="484"/><text class="small" x="1297" y="612">inverse</text>
+  <path class="blue-flow" d="M1332,538 H1390"/><text class="op" x="1371" y="492">iFFT</text>
+  <path class="optional-link" d="M1361,546 V616"/>
+  <rect class="optional-tag" x="1261" y="624" width="200" height="76" rx="5"/>
+  <text class="optional-text" x="1361" y="653">mode-support</text><text class="optional-text" x="1361" y="687">pruning</text>
+  <use href="#spatial" x="1398" y="506"/><text class="tensor" x="1430" y="592">y<tspan baseline-shift="sub" font-size="19">s</tspan></text>
+
+  <path class="gray-flow" d="M104,562 V750 H1390"/><text class="op" x="800" y="738">1×1 conv</text>
+  <use href="#spatial" x="1398" y="718"/><text class="tensor" x="1430" y="804">y<tspan baseline-shift="sub" font-size="19">skip</tspan></text>
+  <!-- Both spatial inputs feed one endpoint operation, using the same unboxed arrow style as gather/scatter. -->
+  <path class="blue-flow" d="M1462,538 L1510,614 M1462,750 L1510,614" style="marker-end:none"/>
+  <path class="blue-flow" d="M1510,614 H1804"/>
+  <text class="op-blue" x="1657" y="590">vectorized endpoint</text>
+  <text class="small" x="1657" y="655">scale + skip</text><text class="small" x="1657" y="687">+ bias + GELU</text>
+  <use href="#spatial" x="1812" y="582"/><text class="tensor" x="1844" y="668">y</text>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "seed_base": 20261207,
+  "trials": 2,
+  "samples": 7,
+  "target_ms": 50.0,
+  "threshold": 0.0001,
+  "device": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "triton": "3.7.1",
+  "backend_ids": {
+    "turbofno": 0,
+    "fnobridge": 2
+  },
+  "tf32": false,
+  "cuda_graph": true,
+  "oracle_selection": false,
+  "kernel_512_repaired": false,
+  "contract": "Real contiguous NCHW dense input and output; real 1x1 spatial projection with independent weights, channel bias, exact-erf GELU; two signed height bands Kh=32 and Kw=64 positive-width modes, same complex matrix W at every selected frequency.",
+  "adapter": "Both paths time mean over width, real-to-complex embedding and +32 modulation, spectral C2C pipeline with its native normalization adapter, cuDNN 1x1, demodulation and real projection fused with bias/add/GELU. W/(1-i) and phase tables prepacked identically.",
+  "baseline": "Original TurboFNO 2D_D spectral kernels within the matched full-layer wrapper. Public output reflection and normalization adapter timed. No 512 tile repair.",
+  "ours": "Fixed Fig4(b) FNOBridge C2C pruned spectral schedule with the identical full-layer wrapper.",
+  "reference": "Independent float64/complex128 rfft2, double bandwise dense contraction with W, irfft2, dense real matrix multiply for skip, exact GELU. Validate real spectral, entire complex intermediate and post-GELU output of graph replay.",
+  "timing": "CUDA events over complete steady-state graph replay; two reversed arm orders, same repetitions per case; median of all 14 samples per arm. Includes casting, layout, both branches and endpoint. No plan creation, D2H or verification inside timing.",
+  "results_policy": "Time all 120 including numerical failures; pass requires both arms finite and each of the three relative L2 errors <= 1e-4."
+}

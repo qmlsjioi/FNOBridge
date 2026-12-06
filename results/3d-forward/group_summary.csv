@@ -1,0 +1,7 @@
+group,arm,configs,faster_than_baseline,geomean_speedup,min_speedup,max_speedup
+sweep,cuda_libraries,32,0,1.0,1.0,1.0
+sweep,fnobridge_common,32,32,1.1415963529303002,1.0959434893274005,1.2393521441980917
+sweep,fnobridge_width_pruned,32,24,1.1043859016098911,0.9204054501574909,1.3805040669630047
+pdebench_3dcfd,cuda_libraries,1,0,1.0,1.0,1.0
+pdebench_3dcfd,fnobridge_common,1,1,1.1379889469249005,1.1379889469249005,1.1379889469249005
+pdebench_3dcfd,fnobridge_width_pruned,1,1,1.221058837322323,1.221058837322323,1.221058837322323

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fnobridge"
+version = "0.1.0"
+description = "Coordinated GPU execution for Fourier Neural Operator layers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.8", "numpy", "ninja"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+darcy = ["scipy", "h5py"]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/qmlsjioi/FNOBridge"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fnobridge*", "fno_backends*", "experiments", "experiments.fno_paper_darcy"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"experiments.fno_paper_darcy" = ["csrc/*.cpp", "csrc/*.cu", "csrc/*.h"]

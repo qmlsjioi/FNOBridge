@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="12 465 736 338">
+  <defs>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#ba5a4b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#3f6f94"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="7" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#b97818"/>
+    </marker>
+    <marker id="arrow-ifft" markerWidth="8" markerHeight="8" refX="7" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#b97818"/>
+    </marker>
+
+    <g id="x-tile">
+      <rect width="42" height="30" rx="2" fill="#f1f4f6" stroke="#74889c" stroke-width="2"/>
+      <path d="M14,0 V30 M28,0 V30 M0,15 H42" fill="none" stroke="#9eacba" stroke-width="1.8"/>
+    </g>
+    <g id="w-tile">
+      <rect width="46" height="36" rx="2" fill="#f8f0dc" stroke="#b97818" stroke-width="2"/>
+      <path d="M15.33,0 V36 M30.67,0 V36 M0,12 H46 M0,24 H46"
+            fill="none" stroke="#c99038" stroke-width="1.7"/>
+    </g>
+    <g id="y-tile">
+      <rect width="42" height="30" rx="2" fill="#fbe1a5" stroke="#b97818" stroke-width="2"/>
+      <path d="M14,0 V30 M28,0 V30 M0,15 H42" fill="none" stroke="#c99038" stroke-width="1.8"/>
+    </g>
+    <g id="shared-tile">
+      <rect width="68" height="56" rx="4" fill="#eef5fa" stroke="#3f6f94" stroke-width="2.4"/>
+      <rect x="10" y="10" width="48" height="36" fill="#fbe1a5" stroke="#b97818" stroke-width="1.8"/>
+      <path d="M26,10 V46 M42,10 V46 M10,28 H58" fill="none" stroke="#c99038" stroke-width="1.7"/>
+    </g>
+    <g id="narrow-x">
+      <rect width="48" height="20" rx="2" fill="#f1f4f6" stroke="#74889c" stroke-width="2"/>
+      <path d="M12,0 V20 M24,0 V20 M36,0 V20 M0,5 H48 M0,10 H48 M0,15 H48"
+            fill="none" stroke="#9eacba" stroke-width="1.3"/>
+    </g>
+    <g id="mode-weight">
+      <rect width="72" height="32" rx="2" fill="#f8f0dc" stroke="#b97818" stroke-width="2"/>
+      <path d="M9,0 V32 M18,0 V32 M27,0 V32 M36,0 V32 M45,0 V32 M54,0 V32 M63,0 V32
+               M0,8 H72 M0,16 H72 M0,24 H72"
+            fill="none" stroke="#c99038" stroke-width="1.25"/>
+    </g>
+    <g id="narrow-y">
+      <rect width="72" height="20" rx="2" fill="#fbe1a5" stroke="#b97818" stroke-width="2"/>
+      <path d="M9,0 V20 M18,0 V20 M27,0 V20 M36,0 V20 M45,0 V20 M54,0 V20 M63,0 V20
+               M0,5 H72 M0,10 H72 M0,15 H72"
+            fill="none" stroke="#c99038" stroke-width="1.25"/>
+    </g>
+    <g id="shared-x-expanded">
+      <rect width="76" height="60" rx="4" fill="#eef5fa" stroke="#3f6f94" stroke-width="2.6"/>
+      <rect x="8" y="8" width="60" height="44" fill="#f1f4f6" stroke="#74889c" stroke-width="1.8"/>
+      <path d="M23,8 V52 M38,8 V52 M53,8 V52 M8,19 H68 M8,30 H68 M8,41 H68"
+            fill="none" stroke="#9eacba" stroke-width="1.5"/>
+    </g>
+    <g id="warp-weight">
+      <rect width="96" height="60" rx="3" fill="#f8f0dc" stroke="#b97818" stroke-width="2.2"/>
+      <path d="M12,0 V60 M24,0 V60 M36,0 V60 M48,0 V60 M60,0 V60 M72,0 V60 M84,0 V60
+               M0,15 H96 M0,30 H96 M0,45 H96"
+            fill="none" stroke="#c99038" stroke-width="1.5"/>
+    </g>
+    <g id="warp-output">
+      <rect width="112" height="56" rx="3" fill="#e4eff7" stroke="#3f6f94" stroke-width="2.4"/>
+      <path d="M14,0 V56 M28,0 V56 M42,0 V56 M56,0 V56 M70,0 V56 M84,0 V56 M98,0 V56
+               M0,14 H112 M0,28 H112 M0,42 H112"
+            fill="none" stroke="#6f9aba" stroke-width="1.5"/>
+    </g>
+    <g id="spatial-grid">
+      <rect width="66" height="66" rx="3" fill="#f8fafb" stroke="#60758a" stroke-width="2.5"/>
+      <path d="M11,0 V66 M22,0 V66 M33,0 V66 M44,0 V66 M55,0 V66
+               M0,11 H66 M0,22 H66 M0,33 H66 M0,44 H66 M0,55 H66"
+            fill="none" stroke="#9eacba" stroke-width="1.7"/>
+    </g>
+    <g id="half-spectrum">
+      <rect width="42" height="84" rx="3" fill="#f8fafb" stroke="#60758a" stroke-width="2.5"/>
+      <path d="M14,0 V84 M28,0 V84 M0,14 H42 M0,28 H42 M0,42 H42 M0,56 H42 M0,70 H42"
+            fill="none" stroke="#9eacba" stroke-width="1.8"/>
+    </g>
+    <clipPath id="half-spectrum-late-clip">
+      <rect width="42" height="84" rx="3"/>
+    </clipPath>
+    <g id="half-spectrum-late">
+      <rect width="42" height="84" rx="3" fill="#f8fafb"/>
+      <g clip-path="url(#half-spectrum-late-clip)">
+        <rect width="28" height="14" fill="#f7ca70"/>
+        <rect y="70" width="28" height="14" fill="#e9a84c"/>
+      </g>
+      <path d="M14,0 V84 M28,0 V84 M0,14 H42 M0,28 H42 M0,42 H42 M0,56 H42 M0,70 H42"
+            fill="none" stroke="#9eacba" stroke-width="1.8"/>
+      <rect width="42" height="84" rx="3" fill="none" stroke="#60758a" stroke-width="2.5"/>
+    </g>
+    <g id="narrow-spectrum">
+      <rect width="28" height="84" rx="3" fill="#eef5fa" stroke="#3f6f94" stroke-width="2.5"/>
+      <path d="M14,0 V84 M0,14 H28 M0,28 H28 M0,42 H28 M0,56 H28 M0,70 H28"
+            fill="none" stroke="#8aa9bf" stroke-width="1.8"/>
+    </g>
+    <g id="packed-mode">
+      <rect width="42" height="42" rx="3" fill="#fbe1a5" stroke="#b97818" stroke-width="2.4"/>
+      <path d="M21,0 V42 M0,21 H42" fill="none" stroke="#b97818" stroke-width="2"/>
+    </g>
+
+    <style>
+      @page { size: 7.9167in 3.8021in; margin: 0; }
+      .header { fill:#34475b; font-family:Arial, Helvetica, sans-serif;
+                font-size:22px; font-weight:700; text-anchor:middle; }
+      .condition { fill:#3f6f94; font-family:Arial, Helvetica, sans-serif;
+                   font-size:15px; font-weight:700; text-anchor:middle; }
+      .row-red { fill:#a94d40; font-family:Arial, Helvetica, sans-serif;
+                 font-size:18px; font-weight:700; }
+      .row-blue { fill:#3f6f94; font-family:Arial, Helvetica, sans-serif;
+                  font-size:18px; font-weight:700; }
+      .op-red { fill:#a94d40; font-family:Arial, Helvetica, sans-serif;
+                font-size:15px; font-weight:700; text-anchor:middle; }
+      .op-blue { fill:#3f6f94; font-family:Arial, Helvetica, sans-serif;
+                font-size:20px; font-weight:700; text-anchor:middle; }
+      .op-ifft { fill:#b97818; font-family:Arial, Helvetica, sans-serif;
+                 font-size:20px; font-weight:700; text-anchor:middle; }
+      .tensor { fill:#53687d; font-family:Arial, Helvetica, sans-serif;
+                font-size:18px; text-anchor:middle; }
+      .math-var { font-style:italic; }
+      .tensor-label { fill:#53687d; font-family:Arial, Helvetica, sans-serif;
+                      font-size:13.5px; font-weight:600; text-anchor:middle; }
+      .note { fill:#68798a; font-family:Arial, Helvetica, sans-serif;
+              font-size:14px; text-anchor:middle; }
+      .note-bold { fill:#000000; font-family:Arial, Helvetica, sans-serif;
+                   font-size:20px; font-weight:700; text-anchor:middle; }
+      .red-flow { fill:none; stroke:#ba5a4b; stroke-width:2.2;
+                  stroke-linecap:round; marker-end:url(#arrow-red); }
+      .blue-flow { fill:none; stroke:#3f6f94; stroke-width:2.7;
+                   stroke-linecap:round; marker-end:url(#arrow-blue); }
+      .orange-flow { fill:none; stroke:#b97818; stroke-width:2.1;
+                     stroke-linecap:round; marker-end:url(#arrow-orange); }
+      .ifft-flow { fill:none; stroke:#b97818; stroke-width:2.2;
+                   stroke-linecap:round; marker-end:url(#arrow-ifft); }
+      .repeat-line { fill:none; stroke:#c9897f; stroke-width:1.7;
+                     stroke-dasharray:5 4; }
+      .guide-line { fill:none; stroke:#8db0c8; stroke-width:1.8;
+                    stroke-dasharray:5 5; }
+      .vendor-panel { fill:#ffffff; }
+      .ours-panel { fill:#ffffff; }
+    </style>
+  </defs>
+
+  <rect width="760" height="820" fill="#ffffff"/>
+
+  <!-- Same mode-wise product, shown as a library GEMM and our outer-product schedule. -->
+  <text class="header" x="380" y="27">Small-batch spectral product</text>
+  <text class="condition" x="380" y="48">one Fourier mode p · B ≤ 4</text>
+
+  <!-- CUDA libraries: a selected X row sits above the square Wp; a W column feeds dot. -->
+  <rect class="vendor-panel" x="12" y="58" width="736" height="127" rx="4"/>
+  <text class="row-red" x="24" y="126">CUDA libs</text>
+
+  <text class="tensor-label" x="157" y="76">X<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+  <rect x="125" y="82" width="64" height="24" rx="2" fill="#f1f4f6" stroke="#74889c" stroke-width="2.1"/>
+  <rect x="125" y="90" width="64" height="8" fill="#e3edf4"/>
+  <path d="M125,90 H189 M125,98 H189" fill="none" stroke="#9eacba" stroke-width="1.4"/>
+  <path class="red-flow" d="M194,94 H214"/>
+  <rect x="220" y="90" width="64" height="8" rx="1" fill="#e3edf4" stroke="#74889c" stroke-width="1.4"/>
+
+  <text class="tensor-label" x="252" y="112">W<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+  <rect x="220" y="118" width="64" height="64" rx="2" fill="#f8f0dc" stroke="#b97818" stroke-width="2.1"/>
+  <rect x="244" y="118" width="8" height="64" fill="#f7ca70"/>
+  <path d="M244,118 V182 M252,118 V182" fill="none" stroke="#c99038" stroke-width="1.4"/>
+  <path class="red-flow" d="M289,150 H291"/>
+  <rect x="296" y="118" width="8" height="64" rx="1" fill="#f7ca70" stroke="#b97818" stroke-width="1.4"/>
+
+  <text x="326" y="154" fill="#53687d" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle">·</text>
+  <text class="note" x="326" y="176">dot</text>
+  <path class="red-flow" d="M338,150 H344"/>
+
+  <text class="tensor-label" x="382" y="116">Y<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+  <rect x="350" y="126" width="64" height="24" rx="2" fill="#f6e4bf" stroke="#b97818" stroke-width="2.1"/>
+  <rect x="374" y="134" width="8" height="8" fill="#e9a84c"/>
+  <path d="M374,126 V150 M382,126 V150 M350,134 H414 M350,142 H414" fill="none" stroke="#c99038" stroke-width="1.4"/>
+  <text class="note" x="462" y="142">repeat b,o</text>
+
+  <!-- FNOBridge: selected X column goes right; selected W row sits above square Wp. -->
+  <rect class="ours-panel" x="12" y="193" width="736" height="193" rx="4"/>
+  <text class="row-blue" x="24" y="309">FNOBridge</text>
+
+  <text class="tensor-label" x="157" y="225">X<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+  <rect x="125" y="231" width="64" height="24" rx="2" fill="#f1f4f6" stroke="#74889c" stroke-width="2.1"/>
+  <rect x="149" y="231" width="8" height="24" fill="#d9ebf6"/>
+  <path d="M149,231 V255 M157,231 V255" fill="none" stroke="#6f9aba" stroke-width="1.4"/>
+  <path class="blue-flow" d="M194,243 H205"/>
+  <rect x="210" y="211" width="52" height="64" rx="4" fill="#ffffff" stroke="#72a0bf" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <text class="condition" x="236" y="230">shared</text>
+  <rect x="232" y="239" width="8" height="24" rx="1" fill="#d9ebf6" stroke="#3f6f94" stroke-width="1.4"/>
+
+  <text class="tensor-label" x="310" y="282">W<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+  <rect x="278" y="288" width="64" height="64" rx="2" fill="#f8f0dc" stroke="#b97818" stroke-width="2.1"/>
+  <rect x="278" y="312" width="64" height="8" fill="#f7ca70"/>
+  <path d="M278,312 H342 M278,320 H342" fill="none" stroke="#c99038" stroke-width="1.4"/>
+  <path class="orange-flow" d="M310,283 V270"/>
+  <rect x="278" y="257" width="64" height="8" rx="1" fill="#f7ca70" stroke="#b97818" stroke-width="1.4"/>
+
+  <text x="365" y="266" fill="#53687d" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle">&#8855;</text>
+  <text class="note" x="365" y="286">outer</text>
+  <text x="394" y="267" fill="#3f6f94" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">+=</text>
+
+  <rect x="410" y="211" width="120" height="98" rx="4" fill="#ffffff" stroke="#3f6f94" stroke-width="1.7" stroke-dasharray="5 4"/>
+  <text class="condition" x="470" y="231">registers</text>
+  <text class="tensor-label" x="470" y="248">Y<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+  <rect x="438" y="256" width="64" height="24" rx="2" fill="#e4eff7" stroke="#3f6f94" stroke-width="2.2"/>
+  <rect x="462" y="256" width="8" height="24" fill="#a9cce2"/>
+  <path d="M462,256 V280 M470,256 V280 M438,264 H502 M438,272 H502" fill="none" stroke="#6f9aba" stroke-width="1.4"/>
+  <text class="tensor-label" x="470" y="299">reduce i · write once</text>
+
+  <line x1="12" y1="405" x2="748" y2="405" stroke="#dfe5ea" stroke-width="1.5"/>
+
+  <!-- Early mode truncation. -->
+  <rect class="vendor-panel" x="12" y="473" width="736" height="143" rx="4"/>
+  <rect class="ours-panel" x="12" y="624" width="736" height="176" rx="4"/>
+  <text class="row-red" x="16" y="548">CUDA libs</text>
+  <text class="row-blue" x="16" y="716">FNOBridge</text>
+
+  <use href="#spatial-grid" x="118" y="510"/>
+  <path class="blue-flow" d="M184,535 H260"/>
+  <path class="ifft-flow" d="M260,551 H184"/>
+  <text class="op-blue" x="222" y="515">FFT<tspan baseline-shift="sub" font-size="13">W</tspan></text>
+  <text class="op-ifft" x="222" y="585">iFFT<tspan baseline-shift="sub" font-size="13">W</tspan></text>
+  <use href="#half-spectrum" x="260" y="501"/>
+  <path class="blue-flow" d="M302,535 H410"/>
+  <path class="ifft-flow" d="M410,551 H302"/>
+  <text class="op-blue" x="356" y="515">FFT<tspan baseline-shift="sub" font-size="13">H</tspan></text>
+  <text class="op-ifft" x="356" y="585">iFFT<tspan baseline-shift="sub" font-size="13">H</tspan></text>
+  <use href="#half-spectrum-late" x="410" y="501"/>
+  <path class="blue-flow" d="M452,535 H552"/>
+  <path class="ifft-flow" d="M552,551 H452"/>
+  <text class="op-blue" x="502" y="515">late select</text>
+  <text class="op-ifft" x="502" y="585">scatter</text>
+  <use href="#packed-mode" x="552" y="522"/>
+  <text class="tensor" x="151" y="610"><tspan class="math-var">H</tspan>&#215;<tspan class="math-var">W</tspan></text>
+  <text class="tensor" x="281" y="610"><tspan class="math-var">H</tspan>&#215;(<tspan class="math-var">W</tspan>/2+1)</text>
+  <text class="tensor" x="431" y="610"><tspan class="math-var">H</tspan>&#215;<tspan class="math-var">W<tspan baseline-shift="sub" font-size="12">f</tspan></tspan></text>
+  <text class="tensor" x="573" y="610"><tspan class="math-var">X<tspan baseline-shift="sub" font-size="12">K</tspan></tspan> / <tspan class="math-var">Y<tspan baseline-shift="sub" font-size="12">K</tspan></tspan></text>
+  <text class="note-bold" x="675" y="535">All <tspan class="math-var">W<tspan baseline-shift="sub" font-size="13">f</tspan></tspan></text>
+  <text class="note-bold" x="675" y="562">columns</text>
+
+  <use href="#spatial-grid" x="118" y="675"/>
+  <path class="blue-flow" d="M184,700 H260"/>
+  <path class="ifft-flow" d="M260,716 H184"/>
+  <text class="op-blue" x="222" y="680">FFT<tspan baseline-shift="sub" font-size="13">W</tspan></text>
+  <text class="op-ifft" x="222" y="750">iFFT<tspan baseline-shift="sub" font-size="13">W</tspan></text>
+  <use href="#half-spectrum" x="260" y="666"/>
+  <path class="blue-flow" d="M302,700 H410"/>
+  <path class="ifft-flow" d="M410,716 H302"/>
+  <text class="op-blue" x="356" y="680">keep K<tspan baseline-shift="sub" font-size="13">w</tspan></text>
+  <text class="op-ifft" x="356" y="750">place K<tspan baseline-shift="sub" font-size="13">w</tspan></text>
+  <use href="#narrow-spectrum" x="410" y="666"/>
+  <path class="blue-flow" d="M438,700 H552"/>
+  <path class="ifft-flow" d="M552,716 H438"/>
+  <text class="op-blue" x="495" y="680">FFT<tspan baseline-shift="sub" font-size="13">H</tspan></text>
+  <text class="op-ifft" x="495" y="750">iFFT<tspan baseline-shift="sub" font-size="13">H</tspan></text>
+  <use href="#packed-mode" x="552" y="687"/>
+  <text class="tensor" x="151" y="785"><tspan class="math-var">H</tspan>&#215;<tspan class="math-var">W</tspan></text>
+  <text class="tensor" x="281" y="785"><tspan class="math-var">H</tspan>&#215;(<tspan class="math-var">W</tspan>/2+1)</text>
+  <text class="tensor" x="424" y="785"><tspan class="math-var">H</tspan>&#215;<tspan class="math-var">K<tspan baseline-shift="sub" font-size="12">w</tspan></tspan></text>
+  <text class="tensor" x="573" y="785"><tspan class="math-var">X<tspan baseline-shift="sub" font-size="12">K</tspan></tspan> / <tspan class="math-var">Y<tspan baseline-shift="sub" font-size="12">K</tspan></tspan></text>
+  <text class="note-bold" x="675" y="700">Only <tspan class="math-var">K<tspan baseline-shift="sub" font-size="13">w</tspan></tspan></text>
+  <text class="note-bold" x="675" y="727">columns</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="275" viewBox="0 0 760 275">
+  <defs>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8.5" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L9,5 L0,10 Z" fill="#b97818"/>
+    </marker>
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        font-weight: 400;
+        dominant-baseline: middle;
+      }
+      .title { fill:#000000; font-size:24px; font-weight:700; }
+      .tensor { fill:#000000; font-size:20px; font-weight:400; }
+      .label { fill:#53687d; font-size:20px; }
+      .math-var { font-style:italic; }
+      .label-blue { fill:#3f6f94; font-size:15px; font-weight:700; }
+      .selected-label { fill:#000000; font-size:20px; font-weight:700; }
+      .hardware { fill:#000000; font-size:20px; font-weight:700; }
+      .op { fill:#53687d; font-size:24px; }
+      .center { text-anchor:middle; }
+      .sub { font-size:13px; }
+      .dimension { fill:none; stroke:#000000; stroke-width:1.6; }
+      .dimension-extension { fill:none; stroke:#8798aa; stroke-width:1; }
+      .dimension-label { fill:#000000; font-size:20px; font-weight:700; }
+      .back-1 { fill:#e7edf2; stroke:#9aabb9; stroke-width:1.6; }
+      .back-2 { fill:#eff3f6; stroke:#8ba0b1; stroke-width:1.6; }
+      .front { fill:#ffffff; stroke:#7f96aa; stroke-width:2; }
+      .selected { fill:#f7ca70; stroke:#b97818; stroke-width:2.4; }
+      .grid { fill:none; stroke:#7f96aa; stroke-width:1.4; }
+      .grid-orange { fill:none; stroke:#bd873b; stroke-width:1.4; }
+      .flow { fill:none; stroke:#b97818; stroke-width:2.8;
+              stroke-linecap:round; marker-end:url(#arrow-orange); }
+    </style>
+  </defs>
+
+  <rect width="760" height="275" fill="#ffffff"/>
+  <text class="title center" x="380" y="20">One warp task (<tspan class="math-var">p</tspan>, <tspan class="math-var">o</tspan>:<tspan class="math-var">o</tspan>+31)</text>
+
+  <!-- GPU execution mapping. -->
+  <text class="hardware center" x="138" y="47">shared memory</text>
+  <text class="hardware center" x="396" y="47">lanes 0...31</text>
+  <text class="hardware center" x="638" y="47">registers/lane</text>
+
+  <!-- X contains P mode slices. The selected warp reuses the complete X_p. -->
+  <text class="tensor center" x="138" y="70"><tspan class="math-var">X</tspan> [<tspan class="math-var">P</tspan>×<tspan class="math-var">B</tspan>×<tspan class="math-var">C</tspan><tspan class="sub" baseline-shift="sub">in</tspan>]</text>
+  <!-- Schematic axis counts: B = 3 rows, Cin = 6 columns; square 16px cells. -->
+  <rect class="back-1" x="74" y="112" width="96" height="48" rx="2"/>
+  <rect class="back-2" x="82" y="120" width="96" height="48" rx="2"/>
+  <rect class="selected" x="90" y="128" width="96" height="48"/>
+  <path class="grid-orange" d="M106,128 V176 M122,128 V176 M138,128 V176
+                               M154,128 V176 M170,128 V176
+                               M90,144 H186 M90,160 H186"/>
+  <text class="selected-label center" x="138" y="152"><tspan class="math-var">X<tspan class="sub" baseline-shift="sub">p</tspan></tspan></text>
+  <text class="label center" x="138" y="258">[<tspan class="math-var">B</tspan>×<tspan class="math-var">C</tspan><tspan class="sub" baseline-shift="sub">in</tspan>]</text>
+
+  <!-- Matrix multiplication by the 32-output-channel block of W_p. -->
+  <text class="op center" x="257" y="152">×</text>
+  <text class="tensor center" x="396" y="70"><tspan class="math-var">W</tspan> [<tspan class="math-var">P</tspan>×<tspan class="math-var">C</tspan><tspan class="sub" baseline-shift="sub">in</tspan>×<tspan class="math-var">C</tspan><tspan class="sub" baseline-shift="sub">out</tspan>]</text>
+  <!-- Cin = 6 rows matches X's 6 columns; Cout = 6 columns matches Y. -->
+  <rect class="back-1" x="332" y="88" width="96" height="96" rx="2"/>
+  <rect class="back-2" x="340" y="96" width="96" height="96" rx="2"/>
+  <rect class="front" x="348" y="104" width="96" height="96"/>
+  <rect class="selected" x="396" y="104" width="32" height="96"/>
+  <path class="grid" d="M364,104 V200 M380,104 V200 M396,104 V200
+                         M412,104 V200 M428,104 V200
+                         M348,120 H444 M348,136 H444 M348,152 H444
+                         M348,168 H444 M348,184 H444"/>
+  <text class="selected-label center" x="412" y="152"><tspan class="math-var">W<tspan class="sub" baseline-shift="sub">p</tspan></tspan></text>
+  <!-- End caps delimit only the selected output-channel width. -->
+  <path class="dimension-extension" d="M396,202 V216 M428,202 V216"/>
+  <path class="dimension" d="M396,208 V216 M396,212 H428 M428,208 V216"/>
+  <text class="dimension-label center" x="412" y="234">32 channels</text>
+  <text class="label center" x="396" y="258">[<tspan class="math-var">C</tspan><tspan class="sub" baseline-shift="sub">in</tspan>×32]</text>
+
+  <!-- The same mode and output-channel range identifies the output block. -->
+  <path class="flow" d="M477,152 H542"/>
+  <text class="tensor center" x="638" y="70"><tspan class="math-var">Y</tspan> [<tspan class="math-var">P</tspan>×<tspan class="math-var">B</tspan>×<tspan class="math-var">C</tspan><tspan class="sub" baseline-shift="sub">out</tspan>]</text>
+  <!-- B = 3 rows matches X; Cout = 6 columns and the selected block match W. -->
+  <rect class="back-1" x="574" y="112" width="96" height="48" rx="2"/>
+  <rect class="back-2" x="582" y="120" width="96" height="48" rx="2"/>
+  <rect class="front" x="590" y="128" width="96" height="48"/>
+  <rect class="selected" x="638" y="128" width="32" height="48"/>
+  <path class="grid" d="M606,128 V176 M622,128 V176 M638,128 V176
+                         M654,128 V176 M670,128 V176
+                         M590,144 H686 M590,160 H686"/>
+  <text class="selected-label center" x="654" y="152"><tspan class="math-var">Y<tspan class="sub" baseline-shift="sub">p</tspan></tspan></text>
+  <path class="dimension-extension" d="M638,178 V216 M670,178 V216"/>
+  <path class="dimension" d="M638,208 V216 M638,212 H670 M670,208 V216"/>
+  <text class="dimension-label center" x="654" y="234">32 channels</text>
+  <text class="label center" x="638" y="258">[<tspan class="math-var">B</tspan>×32]</text>
+</svg>

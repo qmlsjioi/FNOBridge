@@ -1,0 +1,158 @@
+{
+  "phase": "formal",
+  "torch": "2.12.1+cu130",
+  "triton": "3.7.1",
+  "cudnn": 92000,
+  "cuda": "13.0",
+  "source_sha256": {
+    "benchmark.py": "044fd9a0a31866dd703a3fc59e9dc3d769fbbda33f93dfe0eeb07a1ba2a16dc6",
+    "benchmark_fnobridge_3d_forward.py": "d3a8f6f2a0d2d5381f761cc918f5f52adee1e4b1531f8dd198111a37cac0fe90",
+    "direct_forward.py": "c47527332c92b7697b3677e2c5b9f18f05d13bcc11b340dc30434b664340fd65",
+    "frozen_policy.py": "42510f22c81cdec87deb39c0ed8301566d759e7214251cf2c0ee6ed542dde14c",
+    "verify_formal.py": "cca54ffd546c28f93790f8c0523dc577251cfff14c6b2bb406771af5c8cd8d72",
+    "manifest.csv": "5d4fa56ccd7d182fe1a93a0ed2df59323f375855347a993a4fc37d5c86ade22a"
+  },
+  "case_arms": {
+    "b1_d32h32w32_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b4_d32h32w32_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b1_d64h64w64_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b4_d64h64w64_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b1_d32h32w32_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d32h32w32_c20_k12": [
+      "cuda_libraries",
+      "direct_sgemm"
+    ],
+    "b1_d32h32w32_c32_k12": [
+      "cuda_libraries",
+      "direct_sgemm"
+    ],
+    "b4_d32h32w32_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d32h32w32_c20_k12": [
+      "cuda_libraries",
+      "direct"
+    ],
+    "b4_d32h32w32_c32_k12": [
+      "cuda_libraries",
+      "direct"
+    ],
+    "b1_d64h64w64_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d64h64w64_c20_k12": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d64h64w64_c32_k12": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b4_d64h64w64_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d64h64w64_c20_k12": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d64h64w64_c32_k12": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b1_d32h64w64_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d32h64w64_c20_k12": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d32h64w64_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d32h64w64_c32_k12": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b4_d32h64w64_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d32h64w64_c20_k12": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d32h64w64_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d32h64w64_c32_k12": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b1_d64h64w32_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d64h64w32_c20_k12": [
+      "cuda_libraries",
+      "direct_sgemm"
+    ],
+    "b1_d64h64w32_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned_sgemm"
+    ],
+    "b1_d64h64w32_c32_k12": [
+      "cuda_libraries",
+      "direct_sgemm"
+    ],
+    "b4_d64h64w32_c20_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d64h64w32_c20_k12": [
+      "cuda_libraries",
+      "direct"
+    ],
+    "b4_d64h64w32_c32_k8": [
+      "cuda_libraries",
+      "direct_pruned"
+    ],
+    "b4_d64h64w32_c32_k12": [
+      "cuda_libraries",
+      "direct"
+    ],
+    "b5_d64h64w70_c20_k12": [
+      "cuda_libraries",
+      "direct_pruned"
+    ]
+  },
+  "tf32": false,
+  "dtype": "FP32/complex64",
+  "layout": "NCDHW",
+  "reference": "FP64 four quadrants, rel-L2 spectral and full output <=1e-4",
+  "timing": "CUDA graph and CUDA events, complete forward through exact GELU, ratio of medians of trial medians",
+  "trials": 6,
+  "samples": 5,
+  "target_ms": 75.0,
+  "device": "NVIDIA A100 PCIe 40 GB"
+}
