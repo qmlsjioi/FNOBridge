@@ -1,0 +1,153 @@
+{
+  "arms": [
+    "direct_cuda",
+    "pytorch_cuda",
+    "fnobridge"
+  ],
+  "orders": [
+    [
+      "direct_cuda",
+      "pytorch_cuda",
+      "fnobridge"
+    ],
+    [
+      "direct_cuda",
+      "fnobridge",
+      "pytorch_cuda"
+    ],
+    [
+      "pytorch_cuda",
+      "direct_cuda",
+      "fnobridge"
+    ],
+    [
+      "pytorch_cuda",
+      "fnobridge",
+      "direct_cuda"
+    ],
+    [
+      "fnobridge",
+      "direct_cuda",
+      "pytorch_cuda"
+    ],
+    [
+      "fnobridge",
+      "pytorch_cuda",
+      "direct_cuda"
+    ]
+  ],
+  "batch": 4,
+  "shape": [
+    32,
+    94,
+    94
+  ],
+  "modes": [
+    12,
+    12
+  ],
+  "state_seed": 20261207,
+  "archive_sha256": "a09fbad6fb56237f7fabd2b4ec956dc72c241bc3be8e51e62951b8cfed8bdac0",
+  "input_sha256": "9d8ffc26f0b1b294bfc2b724c055ca7c9348b2eb6ddc378e50e969c32fbc9272",
+  "cotangent_sha256": "01faa7f8a51f99d09350adedbd32071543660df3cb214d8211ebc0c7e0165dfb",
+  "state_sha256": {
+    "fc0.weight": "148311dd04b15df587b0426bd227ecc6245da2101fe1ef8aee8b9539d683cbdd",
+    "fc0.bias": "cb159b79bc63d6adb1d901bb658e821e4f44cfdc27690788f5cfd87a12db2a8f",
+    "blocks.0.weights1": "bebce1194f0ce5346599444b329c85f708d63f1dd45d2c29c9ebf94afdb9bc5b",
+    "blocks.0.weights2": "7890e51c4f8c72e51fe19ffb07814f971fed5db5f6f3ded70db09d552819af49",
+    "blocks.0.skip.weight": "a52408f9bfb1d0781060b32eed178459a0535961f9da0d65dd289493dbcdcdd4",
+    "blocks.0.skip.bias": "81393c0e0d4f239ab84092cb615e5f37d1b31b64e661a355c2cccab6277983e9",
+    "blocks.1.weights1": "bedf3d92cf933ecd8a3b34c8fe1d14cbb2e318f137b532b9a45055eea2a0650a",
+    "blocks.1.weights2": "3b1d50149329666fe7fec1c0717f09e767cf3592af812d9d706e727490e1de0a",
+    "blocks.1.skip.weight": "577aa537cc9716ed3d30b702cc39d4632c2f8d33449624a78945b00542c77d18",
+    "blocks.1.skip.bias": "1f0d499bba9eecdc6ce3ad56e9dfd56e1bd7f6ab08920485e88545e7630b5595",
+    "blocks.2.weights1": "36a60c35cf8996402581a566ec1341c151b61deb294f8715c32eee3244d19207",
+    "blocks.2.weights2": "34419f188974bfcda2c776262580ee2be03db16e9987245b62679ecfea33ebd2",
+    "blocks.2.skip.weight": "e58b764223e3c370dd7927db207cbf334eb2cffd5c0cbfd3203211d4a89ce83a",
+    "blocks.2.skip.bias": "b2927f4c88c13e08cbec6438a2798a962135c131efc4b3f22433b581cba528b5",
+    "blocks.3.weights1": "d35ca59300684fa9089393695d091c8e4804db672249691c4fc9abf46a11c39f",
+    "blocks.3.weights2": "b1959a5c328a4309d4bb2b13676e3c20ba689da80444b09c60b9cd74a08c7a22",
+    "blocks.3.skip.weight": "4eee726bad7b1f24f40d34e6886aace00750dc35de6a592141daf63ab5ffbd2c",
+    "blocks.3.skip.bias": "ec8e0fec42c965ecd447d1a4644fa3f717d6d4ee5fc4d3ae2f586a8d7c26d8f2",
+    "fc1.weight": "54d46400dc67bef589a0acf2d632c5fd746b709af8e6705b2420712ae753dbac",
+    "fc1.bias": "bc7d07e592964431875df402d576919f50c6025d3b1bcea6c22a02bf6d069c68",
+    "fc2.weight": "cffdc3989547c5b3e6ee76d17deac28d8380ca887d43aaa58a0a37c58cc0d7cd",
+    "fc2.bias": "f12c51d2490081016a6bb072066c498e9c188bfc69bdd7cff8be1b74b3ac63d9"
+  },
+  "samples_per_order": 11,
+  "pairs_per_sample": 10,
+  "warm_pairs_per_arm_start": 160,
+  "warm_pairs_per_order": 16,
+  "threshold": 0.0001,
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "tf32": false,
+  "driver_and_power_limit": "595.71.05, 250.00 W",
+  "native_block": {
+    "backend": "direct_cuda_vendor_apis",
+    "shape": {
+      "batch_size": 4,
+      "in_channels": 32,
+      "out_channels": 32,
+      "height": 94,
+      "width": 94,
+      "modes1": 12,
+      "modes2": 12
+    },
+    "apply_gelu": true,
+    "gelu_approximate": "none",
+    "fft_norm": "backward",
+    "gather_impl": "aten_copy",
+    "scatter_impl": "generic zero and aten copy",
+    "saved_forward_state": [
+      "input_reference",
+      "packed_low_modes_X_K",
+      "preactivation"
+    ],
+    "rfft_adjoint_endpoint_projection": "height Hermitian projection at width DC/Nyquist",
+    "major_primitives": [
+      "cuFFT R2C/C2R",
+      "cuBLAS complex batched GEMM",
+      "cuDNN convolution backward"
+    ],
+    "workspace_bytes": 65497200,
+    "cuda_graph_fixed_address": true,
+    "fft_interface": "cufftExecR2C / cufftExecC2R",
+    "spectral_gemm": "cublasCgemmStridedBatched, including both gradient GEMMs",
+    "skip_projection": {
+      "library": "cuDNN C API",
+      "version": 92000,
+      "math_type": "CUDNN_FMA_MATH",
+      "layout": "NCHW",
+      "selection": "first deterministic non-tensor-op algorithm from cuDNN v7 heuristics",
+      "stages": {
+        "Forward": {
+          "id": 1,
+          "workspace_bytes": 0
+        },
+        "BackwardData": {
+          "id": 1,
+          "workspace_bytes": 0
+        },
+        "BackwardFilter": {
+          "id": 1,
+          "workspace_bytes": 0
+        }
+      }
+    },
+    "mode_pack": "generic aten copy",
+    "inverse_placement": "generic zero + aten copy",
+    "fnobridge_optimizations": []
+  },
+  "sources_sha256": {
+    "latency.py": "d01ad947eddce3c9be53635f6826e8ca12331564115b5d1f998c9fe2b62ef5b1",
+    "benchmark.py": "add4302e49fa9b6bd72c10ad6b7910d574656b4896c98fb84582735bf2a4dc5a",
+    "candidate.py": "d4880abfca7a92b2efdc1091f1fbc8d453970aeb4f71c28597f28523c7d59ce2",
+    "benchmark_fnobridge_whole_model_training.py": "eba0914c14d90d4d8bfa8f97cc80b38e36f3bf134e5e6c817befd83eb4c009fd",
+    "native_backend.py": "a3ac1fd703e4fccb9fc96ac9afba2e2a556bfdcc0a2971d434581090d121dc2e",
+    "native_cudnn.py": "6733b6ee28c58fa35e7eb97205f4a0a65d7e183eae28661949032c2761fd5cd0"
+  },
+  "timing": "Events split forward and backward CUDA Graphs of the complete four-layer Darcy model. Each phase reports the median of 66 sample means. Shared PyTorch lifting, padding and output head. No optimizer or loss. All branches validate full model output, input gradient, and 22 parameter gradients."
+}

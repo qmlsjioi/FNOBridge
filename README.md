@@ -62,6 +62,7 @@ The 3D benchmark accepts the GPU UUID in `CUDA_VISIBLE_DEVICES` for process audi
 | 3D forward, 32 sweep configurations and one PDEBench shape | [Library-based schedule](results/3d-v2/library_preserving.csv) · [Optional custom spectral product](results/3d-v2/optional_custom_contraction.csv) |
 | PDEBench 3D compressible-flow FNO, full inference and training | [One-step and 11-step timings, gradients and optimizer checks](results/pdebench-fno3d/README.md) |
 | Four-layer Darcy model, separately timed forward and backward on A100 | [Median latencies](results/whole-model/darcy-split-pass/summary.csv) |
+| Four-layer Darcy on A100 with explicit cuFFT, cuBLAS and cuDNN calls | [Direct-API latency and board energy](benchmarks/darcy-direct-cuda/README.md) |
 | Four-layer Darcy model with pruned forward transforms on A100 | [Three-way timing comparison and single-layer analytical roofline](benchmarks/darcy-training-optimized/README.md) |
 | Backward, four-layer models, ablations, cross-GPU and board energy | [Measurement index](results/README.md) |
 

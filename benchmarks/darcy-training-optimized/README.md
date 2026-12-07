@@ -4,7 +4,7 @@ The experiment times the forward pass and its own backward pass for the four-lay
 
 | Implementation | Training forward (ms) | Backward (ms) |
 | --- | ---: | ---: |
-| Direct CUDA libraries | 0.855552 | 2.116557 |
+| PyTorch-dispatched CUDA libraries | 0.855552 | 2.116557 |
 | Original FNOBridge training implementation | 0.835379 | 0.969062 |
 | FNOBridge with separable forward transforms and fused endpoint | 0.688640 | 0.969267 |
 
