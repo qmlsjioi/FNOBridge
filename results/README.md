@@ -16,6 +16,8 @@ A value above one means FNOBridge is faster than the comparison backend. Figure 
 
 ## Additional experiments
 
+- [Large-block forward roofline](forward-664/roofline/README.md) uses two measured configurations from Fig. 4(a). At batch 4 with 64 channels, a 1024 × 1024 grid and 32 × 32 retained modes per band, the complete FNOBridge forward takes 9.197 ms. The operator-interface estimate of 11.440 GB gives an effective 1.244 TB/s, or 80.0% of the A100 PCIe 40 GB's nominal bandwidth. [Event samples](forward-664/roofline/events.json) · [Traffic by stage](forward-664/roofline/roofline.json)
+
 - [Direct CUDA-library calls in four Darcy FNO blocks](../benchmarks/darcy-direct-cuda/README.md) compares direct cuFFT/cuBLAS/cuDNN, the previous PyTorch-dispatched baseline, and the frozen FNOBridge schedule on one A100. Relative to direct CUDA, FNOBridge achieves 1.18× training-forward and 2.12× backward speedups and uses 18.3% less board energy per training forward (median paired reduction). [Timing](whole-model/darcy-direct-cuda/latency/summary.json) · [Energy](whole-model/darcy-direct-cuda/energy/summary.csv)
 
 - [PDEBench 3D compressible-flow FNO](pdebench-fno3d/README.md) measures the full model on real CFD trajectories at 64³. Across an 11-step forecast at the configured batch of five, inference and a complete training iteration are 1.23× and 1.42× faster than the original PDEBench implementation and 1.21× and 1.23× faster than a packed CUDA-library baseline. [Reproduce](../benchmarks/pdebench-fno3d/README.md)

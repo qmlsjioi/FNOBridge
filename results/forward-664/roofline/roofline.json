@@ -1,0 +1,206 @@
+{
+  "nominal_TB_s": 1.555,
+  "nominal_FP32_TFLOP_s": 19.5,
+  "cases": [
+    {
+      "shape_B_Cin_Cout_H_W_Kh_Kw": [
+        4,
+        64,
+        64,
+        512,
+        512,
+        32,
+        32
+      ],
+      "median_of_replicate_medians_ms": {
+        "baseline": 4.703597840808687,
+        "bridge": 2.5176192283630368
+      },
+      "ratio_of_median_latencies": 1.868272130995353,
+      "max_rel_l2_over_replicates": 4.5557978722854386e-08,
+      "operator_boundary_ledger": [
+        {
+          "stage": "width R2C",
+          "read_bytes": 268435456,
+          "write_bytes": 269484032
+        },
+        {
+          "stage": "gather retained columns",
+          "read_bytes": 33554432,
+          "write_bytes": 33554432
+        },
+        {
+          "stage": "height forward C2C",
+          "read_bytes": 33554432,
+          "write_bytes": 33554432
+        },
+        {
+          "stage": "gather retained height bands",
+          "read_bytes": 4194304,
+          "write_bytes": 4194304
+        },
+        {
+          "stage": "selected-mode channel product",
+          "read_bytes": 71303168,
+          "write_bytes": 4194304
+        },
+        {
+          "stage": "spatial 1x1 projection",
+          "read_bytes": 268451840,
+          "write_bytes": 268435456
+        },
+        {
+          "stage": "zero inverse height workspace",
+          "read_bytes": 0,
+          "write_bytes": 33554432
+        },
+        {
+          "stage": "scatter retained height bands",
+          "read_bytes": 4194304,
+          "write_bytes": 4194304
+        },
+        {
+          "stage": "height inverse C2C",
+          "read_bytes": 33554432,
+          "write_bytes": 33554432
+        },
+        {
+          "stage": "zero inverse width workspace",
+          "read_bytes": 0,
+          "write_bytes": 269484032
+        },
+        {
+          "stage": "scatter retained columns",
+          "read_bytes": 33554432,
+          "write_bytes": 33554432
+        },
+        {
+          "stage": "width C2R",
+          "read_bytes": 269484032,
+          "write_bytes": 268435456
+        },
+        {
+          "stage": "normalize, add skip and bias, apply GELU",
+          "read_bytes": 536871168,
+          "write_bytes": 268435456
+        }
+      ],
+      "logical_bytes": 3081781504,
+      "effective_TB_s": 1.2240856239423399,
+      "percent_nominal_bandwidth": 78.71933272941092,
+      "estimated_FLOPs_excluding_GELU": {
+        "pair_of_width_R2C_C2R": 3019898880.0,
+        "pair_of_height_C2C": 377487360.0,
+        "complex_product": 268435456,
+        "projection": 8589934592,
+        "normalization_skip_bias": 201326592
+      },
+      "estimated_work_GFLOP": 12.45708288,
+      "estimated_FLOP_per_byte": 4.042169395796335,
+      "nominal_ridge_FLOP_per_byte": 12.540192926045016,
+      "bandwidth_side_TFLOP_s": 6.285573410463301,
+      "analytical_roof_TFLOP_s": 6.285573410463301,
+      "effective_TFLOP_s": 4.947961446933987
+    },
+    {
+      "shape_B_Cin_Cout_H_W_Kh_Kw": [
+        4,
+        64,
+        64,
+        1024,
+        1024,
+        32,
+        32
+      ],
+      "median_of_replicate_medians_ms": {
+        "baseline": 18.424704742431643,
+        "bridge": 9.196749114990233
+      },
+      "ratio_of_median_latencies": 2.0033932112381225,
+      "max_rel_l2_over_replicates": 4.4982147784367044e-08,
+      "operator_boundary_ledger": [
+        {
+          "stage": "width R2C",
+          "read_bytes": 1073741824,
+          "write_bytes": 1075838976
+        },
+        {
+          "stage": "gather retained columns",
+          "read_bytes": 67108864,
+          "write_bytes": 67108864
+        },
+        {
+          "stage": "height forward C2C",
+          "read_bytes": 67108864,
+          "write_bytes": 67108864
+        },
+        {
+          "stage": "gather retained height bands",
+          "read_bytes": 4194304,
+          "write_bytes": 4194304
+        },
+        {
+          "stage": "selected-mode channel product",
+          "read_bytes": 71303168,
+          "write_bytes": 4194304
+        },
+        {
+          "stage": "spatial 1x1 projection",
+          "read_bytes": 1073758208,
+          "write_bytes": 1073741824
+        },
+        {
+          "stage": "zero inverse height workspace",
+          "read_bytes": 0,
+          "write_bytes": 67108864
+        },
+        {
+          "stage": "scatter retained height bands",
+          "read_bytes": 4194304,
+          "write_bytes": 4194304
+        },
+        {
+          "stage": "height inverse C2C",
+          "read_bytes": 67108864,
+          "write_bytes": 67108864
+        },
+        {
+          "stage": "zero inverse width workspace",
+          "read_bytes": 0,
+          "write_bytes": 1075838976
+        },
+        {
+          "stage": "scatter retained columns",
+          "read_bytes": 67108864,
+          "write_bytes": 67108864
+        },
+        {
+          "stage": "width C2R",
+          "read_bytes": 1075838976,
+          "write_bytes": 1073741824
+        },
+        {
+          "stage": "normalize, add skip and bias, apply GELU",
+          "read_bytes": 2147483904,
+          "write_bytes": 1073741824
+        }
+      ],
+      "logical_bytes": 11439980800,
+      "effective_TB_s": 1.243915720322675,
+      "percent_nominal_bandwidth": 79.99458008505948,
+      "estimated_FLOPs_excluding_GELU": {
+        "pair_of_width_R2C_C2R": 13421772800.0,
+        "pair_of_height_C2C": 838860800.0,
+        "complex_product": 268435456,
+        "projection": 34359738368,
+        "normalization_skip_bias": 805306368
+      },
+      "estimated_work_GFLOP": 49.694113792,
+      "estimated_FLOP_per_byte": 4.343898356193045,
+      "nominal_ridge_FLOP_per_byte": 12.540192926045016,
+      "bandwidth_side_TFLOP_s": 6.754761943880186,
+      "analytical_roof_TFLOP_s": 6.754761943880186,
+      "effective_TFLOP_s": 5.403443452752357
+    }
+  ]
+}
