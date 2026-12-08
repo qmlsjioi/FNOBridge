@@ -1,0 +1,16 @@
+# Batch size and the analytical roofline
+
+![A100 FP32 roofline and effective throughput at batches 4 and 16. The modeled ridge is near batch 9.](roofline.png)
+
+These two configurations from Fig. 4(a) use a 128 × 256 grid, 256 input and output channels, and 32 × 32 retained modes in each of the two height bands. Both execute the same complete layer on an A100 PCIe 40 GB with TF32 disabled. Increasing the batch reuses the same spectral and projection weights over more inputs. [664-configuration table](../../per_configuration.csv)
+
+| Batch | CUDA libraries (ms) | FNOBridge (ms) | Estimated work (GFLOP) | Logical traffic (GB) | Intensity (FLOP/byte) | Modeled roof (TFLOP/s) | Effective throughput (TFLOP/s) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 5.001 | 4.244 | 24.10 | 2.520 | 9.56 | 14.87 | 5.68 |
+| 16 | 14.500 | 11.397 | 96.41 | 6.858 | 14.06 | 19.50 | 8.46 |
+
+The model uses nominal bandwidth of 1.555 TB/s and strict FP32 throughput of 19.5 TFLOP/s, giving a ridge of 12.54 FLOP/byte. With batch size `B`, the estimated work is `6,025,314,304 × B` FLOPs. Estimated operator-boundary traffic is `361,496,576 × B + 1,074,004,992` bytes. The latter constant counts the packed spectral weights, projection weights and bias once each per layer call. Equating work divided by bytes to the ridge gives a crossover near batch 9 under this fixed schedule and accounting convention. Batch 4 lies on the bandwidth side and batch 16 on the compute side of the analytical roofline. Only these two batches were timed for this comparison. Cache behavior, library internals and the different compute and memory demands of individual operations affect the actual execution bottlenecks.
+
+The recorded dispatch performs a full real-to-complex transform, gathers the retained modes, applies a batched complex matrix product, computes the spatial 1 × 1 projection, zeros and scatters into the inverse workspace, executes a complex-to-real transform, then scales and adds the skip and bias in a fused GELU endpoint. Each kernel or library call counts the input regions it reads and output regions it writes. For both 2D transforms together, the FLOP estimate per sample and channel is 5 × H × W × log₂(W) for the real width transforms plus 10 × H × (W/2 + 1) × log₂(H) for the complex height transforms. We count eight real operations per complex MAC, two per real MAC, and three per spatial output for normalization and the additions. Timing includes GELU. The FLOP estimate omits its implementation-dependent arithmetic. [Native FFT, scatter and matrix product](../../../../experiments/fno_paper_darcy/csrc/native_spectral_lowmode_kernel.cu) · [Spatial projection and complete forward](../../../../fno_backends/autospectral/native_spectral.py)
+
+Each batch was timed twice, reversing backend order. Each run supplies seven CUDA-event averages per backend. At batch 4 each FNOBridge sample averages 24 graph replays and each baseline sample 20. At batch 16 both average 20. The table averages the two per-run medians. Run `python results/forward-664/roofline/batch/analyze.py` from the repository root to verify the samples and reproduce the analytical estimates and crossover. [Timing samples and dispatch](events.json)

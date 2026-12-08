@@ -22,3 +22,5 @@ Recompute the ledger, percent of nominal bandwidth, and roofline estimates from 
 ```sh
 python results/forward-664/roofline/analyze.py
 ```
+
+For a fixed 128 × 256 layer with 256 channels, changing the batch moves the modeled intensity across the A100 ridge. [Batch-dependent roofline and event samples](batch/README.md)

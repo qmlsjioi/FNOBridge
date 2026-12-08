@@ -1,0 +1,258 @@
+[
+  {
+    "raw_relative_path": "r0_g0126_b4_cin256_cout256_h128_w256_k16-32-64/vendor_library_layer_compare_cudagraph_gelu_bs4_cin256_cout256_fft128x256_m16-32-64.json",
+    "raw_sha256": "bde144e57b72c9ea5c1025de0906cd19f5809f299a8f873e4f130bd7bf680aaf",
+    "replicate": 0,
+    "shape": [
+      4,
+      256,
+      256,
+      128,
+      256,
+      32,
+      32
+    ],
+    "device": "NVIDIA A100-PCIE-40GB",
+    "execution_mode": "cudagraph",
+    "apply_gelu": true,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "backend_order": [
+      "vendor_library_reference",
+      "paper_fnobridge_static_v3",
+      "experimental_fnobridge_switches_frozen_complement_v1"
+    ],
+    "dispatch": {
+      "delegate_backend_family": "paper_regular",
+      "runtime_gather_impl": "tiled32x8",
+      "runtime_spectral_mul_impl": "gemm",
+      "runtime_scatter_impl": "memset_scatter",
+      "runtime_inverse_backend": "cufft_c2r",
+      "resolved_skip_conv_impl": "cudnn_out_fused_bias",
+      "tail_has_bias_fused": true,
+      "tail_epilogue_impl": "flat",
+      "overlap_skip": false
+    },
+    "max_rel_l2": 2.8799565399140192e-08,
+    "timings": {
+      "vendor_library_reference": {
+        "samples_ms": [
+          4.994815826416016,
+          4.992716979980469,
+          4.993638229370117,
+          5.000191879272461,
+          5.000089645385742,
+          5.000038528442383,
+          5.011148834228516
+        ],
+        "repeats": 20.0,
+        "median_ms": 5.000038528442383
+      },
+      "experimental_fnobridge_switches_frozen_complement_v1": {
+        "samples_ms": [
+          4.253696123758952,
+          4.246143976847331,
+          4.236799875895183,
+          4.244778633117676,
+          4.253055890401204,
+          4.2773332595825195,
+          4.254250526428223
+        ],
+        "repeats": 24.0,
+        "median_ms": 4.253055890401204
+      }
+    }
+  },
+  {
+    "raw_relative_path": "r1_g0126_b4_cin256_cout256_h128_w256_k16-32-64/vendor_library_layer_compare_cudagraph_gelu_bs4_cin256_cout256_fft128x256_m16-32-64.json",
+    "raw_sha256": "d139156526e53c2f256a2f5f05e3ecdb57e74afc1ea0337ee5dbc69b3b44b5e2",
+    "replicate": 1,
+    "shape": [
+      4,
+      256,
+      256,
+      128,
+      256,
+      32,
+      32
+    ],
+    "device": "NVIDIA A100-PCIE-40GB",
+    "execution_mode": "cudagraph",
+    "apply_gelu": true,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "backend_order": [
+      "experimental_fnobridge_switches_frozen_complement_v1",
+      "paper_fnobridge_static_v3",
+      "vendor_library_reference"
+    ],
+    "dispatch": {
+      "delegate_backend_family": "paper_regular",
+      "runtime_gather_impl": "tiled32x8",
+      "runtime_spectral_mul_impl": "gemm",
+      "runtime_scatter_impl": "memset_scatter",
+      "runtime_inverse_backend": "cufft_c2r",
+      "resolved_skip_conv_impl": "cudnn_out_fused_bias",
+      "tail_has_bias_fused": true,
+      "tail_epilogue_impl": "flat",
+      "overlap_skip": false
+    },
+    "max_rel_l2": 2.991262348928103e-08,
+    "timings": {
+      "vendor_library_reference": {
+        "samples_ms": [
+          4.999219131469727,
+          4.998451232910156,
+          5.004032135009766,
+          5.026406478881836,
+          5.005260848999024,
+          5.001625442504883,
+          4.9979393005371096
+        ],
+        "repeats": 20.0,
+        "median_ms": 5.001625442504883
+      },
+      "experimental_fnobridge_switches_frozen_complement_v1": {
+        "samples_ms": [
+          4.2292054494222,
+          4.177151997884114,
+          4.25164794921875,
+          4.229503949483235,
+          4.237397193908691,
+          4.243029276529948,
+          4.234794616699219
+        ],
+        "repeats": 24.0,
+        "median_ms": 4.234794616699219
+      }
+    }
+  },
+  {
+    "raw_relative_path": "r0_g0178_b16_cin256_cout256_h128_w256_k16-32-64/vendor_library_layer_compare_cudagraph_gelu_bs16_cin256_cout256_fft128x256_m16-32-64.json",
+    "raw_sha256": "c150554be0bad161df1077f378a86c7400303a3794f44d23263a015e2d6868a4",
+    "replicate": 0,
+    "shape": [
+      16,
+      256,
+      256,
+      128,
+      256,
+      32,
+      32
+    ],
+    "device": "NVIDIA A100-PCIE-40GB",
+    "execution_mode": "cudagraph",
+    "apply_gelu": true,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "backend_order": [
+      "vendor_library_reference",
+      "paper_fnobridge_static_v3",
+      "experimental_fnobridge_switches_frozen_complement_v1"
+    ],
+    "dispatch": {
+      "delegate_backend_family": "paper_regular",
+      "runtime_gather_impl": "tiled32x8",
+      "runtime_spectral_mul_impl": "gemm",
+      "runtime_scatter_impl": "memset_scatter",
+      "runtime_inverse_backend": "cufft_c2r",
+      "resolved_skip_conv_impl": "cudnn_out_fused_bias",
+      "tail_has_bias_fused": true,
+      "tail_epilogue_impl": "flat",
+      "overlap_skip": false
+    },
+    "max_rel_l2": 3.311296836727706e-08,
+    "timings": {
+      "vendor_library_reference": {
+        "samples_ms": [
+          14.49195556640625,
+          14.481613159179688,
+          14.488064575195313,
+          14.468045043945313,
+          14.476544189453126,
+          14.465536499023438,
+          14.501068115234375
+        ],
+        "repeats": 20.0,
+        "median_ms": 14.481613159179688
+      },
+      "experimental_fnobridge_switches_frozen_complement_v1": {
+        "samples_ms": [
+          11.41611557006836,
+          11.416268920898437,
+          11.418675231933594,
+          11.376230621337891,
+          11.411353302001952,
+          11.410636901855469,
+          11.41058578491211
+        ],
+        "repeats": 20.0,
+        "median_ms": 11.411353302001952
+      }
+    }
+  },
+  {
+    "raw_relative_path": "r1_g0178_b16_cin256_cout256_h128_w256_k16-32-64/vendor_library_layer_compare_cudagraph_gelu_bs16_cin256_cout256_fft128x256_m16-32-64.json",
+    "raw_sha256": "0be5a48fed95201978cd08a1d455efb1ec19560cd4d3e026c862ba626b34e62e",
+    "replicate": 1,
+    "shape": [
+      16,
+      256,
+      256,
+      128,
+      256,
+      32,
+      32
+    ],
+    "device": "NVIDIA A100-PCIE-40GB",
+    "execution_mode": "cudagraph",
+    "apply_gelu": true,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "backend_order": [
+      "experimental_fnobridge_switches_frozen_complement_v1",
+      "paper_fnobridge_static_v3",
+      "vendor_library_reference"
+    ],
+    "dispatch": {
+      "delegate_backend_family": "paper_regular",
+      "runtime_gather_impl": "tiled32x8",
+      "runtime_spectral_mul_impl": "gemm",
+      "runtime_scatter_impl": "memset_scatter",
+      "runtime_inverse_backend": "cufft_c2r",
+      "resolved_skip_conv_impl": "cudnn_out_fused_bias",
+      "tail_has_bias_fused": true,
+      "tail_epilogue_impl": "flat",
+      "overlap_skip": false
+    },
+    "max_rel_l2": 3.129419923197929e-08,
+    "timings": {
+      "vendor_library_reference": {
+        "samples_ms": [
+          14.49512939453125,
+          14.514533996582031,
+          14.504856872558594,
+          14.537625122070313,
+          14.530252075195312,
+          14.517401123046875,
+          14.532608032226562
+        ],
+        "repeats": 20.0,
+        "median_ms": 14.517401123046875
+      },
+      "experimental_fnobridge_switches_frozen_complement_v1": {
+        "samples_ms": [
+          11.39205093383789,
+          11.381196594238281,
+          11.382169342041015,
+          11.369369506835938,
+          11.368806457519531,
+          11.427686309814453,
+          11.411968231201172
+        ],
+        "repeats": 20.0,
+        "median_ms": 11.382169342041015
+      }
+    }
+  }
+]
