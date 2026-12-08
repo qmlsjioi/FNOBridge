@@ -54,6 +54,18 @@ The 3D benchmark accepts the GPU UUID in `CUDA_VISIBLE_DEVICES` for process audi
 
 ## Figures and measurements
 
+**Figure 4.** A100 forward sweep (664 configurations) and matched C2C spectral comparison with TurboFNO.
+
+<img src="figures/fig4-overall.svg" alt="Figure 4: A100 forward sweep and spectral comparison with TurboFNO" width="720">
+
+**Figure 5.** Forward speedup dependence on batch size, channels, resolution, and retained Fourier modes.
+
+<img src="figures/fig5-shape-dependence.svg" alt="Figure 5: Dependence on batch, channels, resolution and modes" width="720">
+
+**Figure 6.** Backward pass, whole-model, component ablation, and cross-GPU results.
+
+<img src="figures/fig6-effectiveness.svg" alt="Figure 6: Backward, whole-model, ablation and cross-GPU results" width="720">
+
 | Experiment | Released measurements |
 | --- | --- |
 | 2D forward on A100, 664 configurations | [Per-configuration speedups](results/forward-664/per_configuration.csv) |
