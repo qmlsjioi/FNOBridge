@@ -16,6 +16,8 @@ A value above one means FNOBridge is faster than the comparison backend. Figure 
 
 ## Additional experiments
 
+- [A100 analytical roofline across all 664 forward configurations](forward-664/roofline/sweep/README.md) reports estimated arithmetic intensity, effective throughput and percentage of each shape's modeled roof. The 656 cases on the bandwidth side reach a median 55.8% of their respective ceilings. The eight on the compute side reach a median 43.4% of the FP32 peak. [Per-configuration results](forward-664/roofline/sweep/per_configuration.csv)
+
 - [Large-block forward roofline](forward-664/roofline/README.md) uses two measured configurations from Fig. 4(a). At batch 4 with 64 channels, a 1024 × 1024 grid and 32 × 32 retained modes per band, the complete FNOBridge forward takes 9.197 ms. The operator-interface estimate of 11.440 GB gives an effective 1.244 TB/s, or 80.0% of the A100 PCIe 40 GB's nominal bandwidth. [Event samples](forward-664/roofline/events.json) · [Traffic by stage](forward-664/roofline/roofline.json)
 
 - [Direct CUDA-library calls in four Darcy FNO blocks](../benchmarks/darcy-direct-cuda/README.md) compares direct cuFFT/cuBLAS/cuDNN, the previous PyTorch-dispatched baseline, and the frozen FNOBridge schedule on one A100. Relative to direct CUDA, FNOBridge achieves 1.18× training-forward and 2.12× backward speedups and uses 18.3% less board energy per training forward (median paired reduction). [Timing](whole-model/darcy-direct-cuda/latency/summary.json) · [Energy](whole-model/darcy-direct-cuda/energy/summary.csv)

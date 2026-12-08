@@ -1,5 +1,7 @@
 # Analytical roofline for a large 2D FNO block
 
+The [full Fig. 4(a) analysis](sweep/README.md) covers all 664 A100 configurations. The two grids below illustrate one fixed path in more detail.
+
 The complete forward takes a real FP32 field through the spectral branch, the spatial 1 × 1 projection, bias and GELU. The two rows below use measurements from the frozen 664-configuration paper sweep. Both use batch 4, 64 input and output channels, 32 × 32 retained modes per height band and the same implementation. Input and output each occupy 1 GiB at 1024 × 1024. [Fig. 4(a) sweep](../per_configuration.csv)
 
 | Spatial grid | FNOBridge latency (ms) | Estimated interface traffic (GB) | Effective bandwidth (TB/s) | Share of nominal bandwidth | Estimated FLOP/byte | Bandwidth-side roof (TFLOP/s) | Effective compute rate (TFLOP/s) |
